@@ -1,0 +1,17 @@
+# Dependencies (ffmpeg-static ~80MB — reinstall with: npm install)
+node_modules/
+goalball-website/node_modules/
+
+# Installed design/UI/video skills toolkit (reinstall per SKILLS-INSTALL.md)
+skills/
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Temp
+scratchpad/
+*.tmp
