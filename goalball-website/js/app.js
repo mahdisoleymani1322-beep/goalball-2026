@@ -264,7 +264,8 @@
     var kids = sec.querySelectorAll(
       '.section-badge, .section-heading, .section-body, .section-note, .story-img, ' +
       '.cat-cell, .form-intro, .form-note, .field, .field-row, .form-submit, ' +
-      '.contact-grid li, .footer-word, .footer-sign, .footer-legal'
+      '.contact-grid li, .footer-word, .footer-sign, .footer-legal, ' +
+      '.stat, .week, .work-cell, .acc-list .acc, .check-list, .price-tag, .price-note'
     );
     var vars;
     switch (sec.dataset.animation) {
@@ -291,6 +292,29 @@
       if (tween.reversed()) { tween.reversed(false); tween.progress(1); }
     });
   });
+
+
+  /* باز/بسته شدن آکاردئون ارتفاع صفحه را عوض می‌کند → موقعیت تریگرها تازه شود */
+  var accT = 0;
+  document.querySelectorAll('details.acc').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      clearTimeout(accT);
+      accT = setTimeout(function () { ScrollTrigger.refresh(); }, 120);
+    });
+  });
+
+  /* ---------- شمارش عددهای کلیدی (الزام video-to-website: عدد ایستا ظاهر نشود) ---------- */
+  (function () {
+    var fa = function (n) { return String(n).replace('.', '٫').replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+    document.querySelectorAll('.count').forEach(function (el) {
+      var to = parseFloat(el.dataset.to), dec = String(el.dataset.to).indexOf('.') > -1 ? 1 : 0, obj = { v: 0 };
+      gsap.to(obj, {
+        v: to, duration: 1.4, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        onUpdate: function () { el.textContent = fa(obj.v.toFixed(dec)); }
+      });
+    });
+  })();
 
   /* ---------- پارالاکس ملایم تصویر داستان — فقط دسکتاپ و بدون کاهش حرکت (A6) ---------- */
   if (window.matchMedia('(min-width: 901px)').matches) {
@@ -325,6 +349,7 @@
     if (el.classList.contains('align-left')) return zw * .82;
     if (el.classList.contains('section-form')) return zw * .14; // کارت وسط → خط از کنارش رد می‌شود
     if (el.classList.contains('section-categories')) return zw * .94; // وسط‌چین → دالان کناری، نه روی بج/تیتر
+    if (el.classList.contains('section-wide')) return zw * .03; // سکشن‌های پهن لندینگ → لبهٔ کناری
     if (el.classList.contains('section-contact')) return zw * .06;
     return zw * .5; // marquee — عبور از روی متن outline عمدی است
   }

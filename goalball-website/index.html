@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B1026">
-  <title>گُل‌بال ۲۰۲۶ — فروشگاه تخصصی توپ فوتبال در تهران</title>
-  <meta name="description" content="گُل‌بال کمک می‌کند بدون سردرگمی، توپ فوتبال مناسب زمین، سن و سطح بازی‌ات را انتخاب کنی؛ از تمرین روزانه تا هیجان جام جهانی ۲۰۲۶.">
+  <meta name="theme-color" content="#051939">
+  <title>دورهٔ کارگردانی ویدیو با AI — محمدمهدی پورسلیمانی</title>
+  <meta name="description" content="۸ جلسهٔ زنده و عملی: با مدل‌های ویدیوساز و Claude Code از ایده تا خروجی نهایی، ویدیو و موشن حرفه‌ای بساز که فیک به نظر نرسه.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <!-- اشتراک‌گذاری اجتماعی — آدرس مطلق دامنه placeholder فعلی (goalball.ir) -->
+  <!-- اشتراک‌گذاری اجتماعی — دامنهٔ نهایی هنوز باز است -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
-  <meta property="og:title" content="گُل‌بال ۲۰۲۶ — فروشگاه تخصصی توپ فوتبال در تهران">
-  <meta property="og:description" content="هر بازی با یک توپ درست شروع می‌شود. توپ مناسب زمین، سن و سطح بازی‌ات را بدون سردرگمی انتخاب کن.">
-  <meta property="og:url" content="https://goalball.ir/">
-  <meta property="og:image" content="https://goalball.ir/assets/story-balls.jpg">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:title" content="ویدیوی AI بساز که فیک نباشه — دورهٔ زندهٔ محمدمهدی پورسلیمانی">
+  <meta property="og:description" content="از ایده تا فایل نهایی، با مدل‌های ویدیوساز و Claude Code. ۸ جلسهٔ زنده، شروع ۲۴ آذر ۱۴۰۵.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- LCP: پس‌زمینه هیرو + فریم اول ویدیو (نسخه هم‌اندازه با ویوپورت — جلوگیری از دانلود دوباره) -->
+
+  <!-- LCP: پس‌زمینه هیرو + فریم اول ویدیو -->
   <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="frames/frame_0001.webp" media="(min-width: 901px)">
   <link rel="preload" as="image" href="frames-sm/frame_0001.webp" media="(max-width: 900px)">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/YekanBakhFaNum-Black.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/YekanBakhFaNum-Regular.woff2" crossorigin>
+
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <noscript>
     <style>
       .video-stage, .marquee-band, .scroll-hint { display: none !important; }
-      .pill-cluster { display: flex !important; } /* m1: ناوبری موبایل بدون JS */
+      .pill-cluster { display: flex !important; }
       .nav-toggle { display: none !important; }
     </style>
   </noscript>
@@ -38,45 +40,40 @@
 <body>
   <a class="skip-link" href="#top">پرش به محتوای اصلی</a>
 
-  <!-- هدر ایستا — برند و منو وسط‌چین؛ با اسکرول از دید خارج می‌شود -->
   <header class="site-header">
-    <a class="brand-mark" href="#top" aria-label="گُل‌بال ۲۰۲۶ — بازگشت به بالای صفحه">
-      <span lang="en" translate="no"><span class="brand-ball" aria-hidden="true"></span>GOALBALL <b>2026</b></span>
+    <a class="brand-mark" href="#top" aria-label="محمدمهدی پورسلیمانی — بازگشت به بالای صفحه">
+      <span lang="en" translate="no"><span class="brand-ball" aria-hidden="true"></span>MAHDI <b>BUILDS</b></span>
     </a>
     <button class="pill pill-outline nav-toggle" aria-expanded="false" aria-controls="main-nav">منو</button>
     <nav class="pill-cluster" id="main-nav" aria-label="ناوبری اصلی">
-      <a class="pill pill-outline" href="#story" data-target="story">داستان ما</a>
-      <a class="pill pill-outline" href="#categories" data-target="categories">دسته‌بندی توپ‌ها</a>
-      <a class="pill pill-outline" href="#consult" data-target="consult">مشاوره</a>
-      <a class="pill pill-outline" href="#contact" data-target="contact">تماس و آدرس</a>
-      <a class="pill pill-filled" href="#consult" data-target="consult">مشاوره بگیر</a>
+      <a class="pill pill-outline" href="#syllabus" data-target="syllabus">سرفصل‌ها</a>
+      <a class="pill pill-outline" href="#projects" data-target="projects">پروژه‌ها</a>
+      <a class="pill pill-outline" href="#price" data-target="price">قیمت</a>
+      <a class="pill pill-outline" href="#faq" data-target="faq">سؤال‌ها</a>
+      <a class="pill pill-filled" href="#price" data-target="price">ثبت‌نام در دوره</a>
     </nav>
   </header>
 
-  <!-- هدر مینی موبایل — div (نه header دوم؛ لندمارک banner تکراری نشود)؛ پنهان = inert -->
   <div class="mini-header" id="mini-header" inert aria-hidden="true">
-    <a class="brand-mark" href="#top" aria-label="گُل‌بال ۲۰۲۶ — بازگشت به بالای صفحه">
-      <span lang="en" translate="no"><span class="brand-ball" aria-hidden="true"></span>GOALBALL <b>2026</b></span>
+    <a class="brand-mark" href="#top" aria-label="محمدمهدی پورسلیمانی — بازگشت به بالای صفحه">
+      <span lang="en" translate="no"><span class="brand-ball" aria-hidden="true"></span>MAHDI <b>BUILDS</b></span>
     </a>
     <button class="pill pill-outline mini-menu-btn" aria-controls="main-nav">منو</button>
   </div>
 
   <main id="top">
-
-    <!-- صحنه هیرو + ویدیو: هیرو sticky می‌ماند و سکشن ویدیو رویش می‌لغزد (D26) -->
-    <div class="stage-wrap">
-
-    <!-- هیرو — پس‌زمینه ثابت تصویر کاربر؛ هنگام پوشیده‌شدن scale/rotate (اسکلت کامپوننت hero-scroll-animation) -->
+  <div class="stage-wrap">
     <section class="hero" id="hero">
-      <p class="section-badge"><span lang="en">KICK OFF 2026</span><span>فروشگاه تخصصی توپ فوتبال، تهران</span></p>
+      <p class="section-badge"><span lang="en">AI VIDEO DIRECTING</span><span>دورهٔ اول، زنده</span></p>
       <h1 class="hero-heading" id="hero-heading">
-        <span class="w">هر</span> <span class="w">بازی</span> <span class="w">با</span> <span class="w">یک</span>
-        <span class="w hl">توپ</span> <span class="w hl">درست</span> <span class="w">شروع</span> <span class="w">می‌شود.</span>
+        <span class="w">ویدیوی</span> <span class="w" lang="en">AI</span> <span class="w">بساز</span>
+        <span class="w">که</span> <span class="w hl">فیک</span> <span class="w hl">نباشه.</span>
       </h1>
-      <p class="hero-tagline">گُل‌بال کمکت می‌کند بدون سردرگمی، توپ مناسب زمین، سن و سطح بازی‌ات را انتخاب کنی؛ صادقانه، تخصصی و پرانرژی.</p>
-      <a class="pill pill-filled hero-cta" href="#consult" data-target="consult">توپ بازی‌ات را انتخاب کن</a>
-      <ul class="label-row" aria-label="دسته‌های اصلی">
-        <li>تهران</li><li>تمرین</li><li>مسابقه</li><li>سالنی</li><li>کودک</li><li>هدیه</li>
+      <p class="hero-tagline">از ایده تا فایل نهایی، با مدل‌های ویدیوساز و <span lang="en">Claude Code</span>؛ همون روشی که خودم باهاش برای برندهای واقعی ویدیو می‌سازم.</p>
+      <p class="hero-meta">شروع: سه‌شنبه ۲۴ آذر ۱۴۰۵ · <span lang="en" dir="ltr">Tue 15 Dec 2026</span><br>یکشنبه‌ها و سه‌شنبه‌ها، ۱۹:۳۰ به وقت ایران (۱۹:۰۰ ترکیه) · ۸ جلسهٔ زنده روی <span lang="en">Google Meet</span>، با ضبط کامل</p>
+      <a class="pill pill-filled hero-cta" href="#price" data-target="price">جات رو رزرو کن</a>
+      <ul class="label-row" aria-label="محورهای دوره">
+        <li>کارگردانی</li><li>مدل‌های ویدیوساز</li><li>موشن با کد</li><li lang="en">Claude Code</li><li>پروژه‌محور</li><li>نمونه‌کار واقعی</li>
       </ul>
       <div class="scroll-hint" aria-hidden="true"><span>اسکرول کن</span><i></i></div>
     </section>
@@ -92,167 +89,197 @@
 
     </div><!-- /stage-wrap -->
 
-    <!-- ناحیه خط سفر: مسیر زرد با درصد اسکرول ترسیم می‌شود و توپ رویش می‌غلتد (D25) -->
-    <div class="journey-zone">
-      <svg class="journey" aria-hidden="true" focusable="false">
-        <path class="journey-path" d=""/>
-        <g class="journey-ball">
-          <circle r="13"/>
-          <polygon points="0,-5.8 5.5,-1.8 3.4,4.6 -3.4,4.6 -5.5,-1.8"/>
-          <g class="journey-stitch">
-            <line x1="0" y1="-5.8" x2="0" y2="-12"/>
-            <line x1="5.5" y1="-1.8" x2="11.3" y2="-3.7"/>
-            <line x1="3.4" y1="4.6" x2="6.9" y2="9.7"/>
-            <line x1="-3.4" y1="4.6" x2="-6.9" y2="9.7"/>
-            <line x1="-5.5" y1="-1.8" x2="-11.3" y2="-3.7"/>
-          </g>
+  <div class="journey-zone">
+    <svg class="journey" aria-hidden="true" focusable="false">
+      <path class="journey-path" d=""/>
+      <!-- حلقهٔ فیلم غلتان روی مسیر -->
+      <g class="journey-ball">
+        <circle class="reel-outer" r="13"/>
+        <circle class="reel-hub" r="3"/>
+        <g class="reel-holes">
+          <circle cx="0" cy="-7.5" r="2.6"/><circle cx="7.1" cy="-2.3" r="2.6"/><circle cx="4.4" cy="6.1" r="2.6"/>
+          <circle cx="-4.4" cy="6.1" r="2.6"/><circle cx="-7.1" cy="-2.3" r="2.6"/>
         </g>
-      </svg>
+      </g>
+    </svg>
 
-    <!-- داستان ۱ -->
-    <section class="reveal section-content align-right" id="story" data-animation="slide-right">
+    <!-- نامهٔ شخصی -->
+    <section class="reveal section-content align-right" id="letter" data-animation="slide-right">
       <div class="section-inner">
-        <p class="section-badge"><span lang="en">STORY</span><span>داستان فروشگاه ما</span></p>
-        <h2 class="section-heading">چرا گُل‌بال؟</h2>
-        <p class="section-body">ظاهر توپ‌ها شبیه هم است، اما کیفیت، وزن، دوام و کاربردشان فرق دارد. ما در قلب تهران فروشگاهی ساختیم که به جای فروش کور، اول از زمین، سن و سطح بازی‌ات می‌پرسد و بعد پیشنهاد می‌دهد.</p>
-        <p class="section-body section-note">اگر توپ ارزان‌تر برای نیازت کافی باشد، همان را پیشنهاد می‌کنیم؛ این قول ماست.</p>
+        <p class="section-badge"><span lang="en">HELLO</span><span>قبل از هر چیز</span></p>
+        <h2 class="section-heading">سلام! من محمدمهدی پورسلیمانی‌ام</h2>
+        <p class="section-body">و خوشحالم که از وبینار تا اینجا اومدی.</p>
+        <p class="section-body">بیشتر وقتم صرف یه کار می‌شه: ساختن ویدیو با مدل‌های ویدیوساز برای آدم‌ها؛ از یه تیزر تبلیغاتی تا ویدیوی کارتونی برای یه برقکار توی منچستر.</p>
+        <p class="section-body">این دوره رو برای کسی ساختم که با <span lang="en">AI</span> غریبه نیست. با <span lang="en">Claude Code</span> سایت ساخته، وایب‌کدینگ کرده، شاید ایجنت هم ساخته؛ ولی هر بار رفته سراغ ویدیو، خروجی فیک دراومده. مشکل از تو نیست. ویدیوی <span lang="en">AI</span> بیشتر از پرامپت، کارگردانی می‌خواد.</p>
+        <p class="section-body">توی این دوره همون روشی رو یادت می‌دم که خودم هر روز باهاش کار می‌کنم: از ایده و قصه، تا پرامپت هر شات با مدل‌های ویدیوساز، تا موشن‌گرافیک با <span lang="en">Claude Code</span>، تا تدوین و خروجی نهایی.</p>
+        <p class="section-body">اول سرفصل‌ها رو با هم ببینیم، بعد پروژه‌هایی که می‌سازی.</p>
+        <p class="section-note signature">محمدمهدی پورسلیمانی</p>
       </div>
     </section>
 
-    <!-- داستان ۲ + تصویر سه توپ -->
-    <section class="reveal section-content align-left" data-animation="fade-up">
+    <!-- عددهای کلیدی -->
+    <section class="reveal section-content align-left" id="numbers" data-animation="fade-up">
       <div class="section-inner">
-        <p class="section-badge"><span lang="en">RANGE</span><span>تخصص ما</span></p>
-        <h2 class="section-heading">برای هر زمین، یک انتخاب دقیق</h2>
-        <p class="section-body">از تمرین روزانه روی چمن مصنوعی تا بازی جدی باشگاهی؛ توپ‌های تمرینی، مسابقه‌ای، سالنی، کودک و هدیه را بر اساس کاربرد واقعی دسته‌بندی کرده‌ایم، نه فقط بر اساس قیمت.</p>
-        <img class="story-img" src="assets/story-balls.jpg" width="1280" height="720"
-             alt="سه توپ فوتبال گُل‌بال با طرح‌های سبز، آبی و قرمز روی سکو در استادیوم شب" loading="lazy" decoding="async">
+        <p class="section-badge"><span lang="en">AT A GLANCE</span><span>دوره در یک نگاه</span></p>
+        <ul class="stat-grid">
+          <li class="stat"><b><span class="count" data-to="8">۸</span></b><span class="stat-label">جلسهٔ زنده</span><i>هفته‌ای دو بار، یکشنبه و سه‌شنبه</i></li>
+          <li class="stat"><b><span class="count" data-to="4">۴</span></b><span class="stat-label">هفته</span><i>قدم به قدم، با هم</i></li>
+          <li class="stat"><b><span class="count" data-to="2.5">۲٫۵</span></b><span class="stat-label">ساعت، هر جلسه</span><i>حدود ۲ تا ۲٫۵ ساعت، روی <span lang="en">Google Meet</span>، با ضبط کامل</i></li>
+          <li class="stat"><b><span class="count" data-to="8">۸</span></b><span class="stat-label">جلسهٔ عملی</span><i>هر جلسه با هم ویدیو و سکانس می‌سازیم</i></li>
+        </ul>
       </div>
     </section>
 
-    <!-- نوار متن غول‌پیکر -->
+    <!-- سرفصل‌ها -->
+    <section class="reveal section-wide" id="syllabus" data-animation="stagger-up">
+      <div class="section-inner-wide">
+        <p class="section-badge"><span lang="en">ROADMAP</span><span>نقشهٔ راه ۴ هفته</span></p>
+        <h2 class="section-heading">۸ جلسه، از هویت برندت تا ویدیویی که فیک نیست</h2>
+        <p class="section-body wide-intro">هر جلسه با هم می‌سازیم. آخر هر هفته یه چیز واقعی دستته که قبلش نداشتی.</p>
+        <div class="week-list">
+          <div class="week"><p class="week-title"><b>هفتهٔ ۱</b> · برند تو، مغز سیستم</p>
+            <details class="acc"><summary><span class="acc-num">۱</span><span class="acc-head"><span class="acc-title">هستهٔ برندت رو به مدل بده</span><span class="acc-date">سه‌شنبه ۲۴ آذر</span></span></summary><div class="acc-body"><p class="acc-sub"><span lang="en">AI</span> وقتی خوب کار می‌کنه که بدونه تو کی هستی</p><ul><li>شروع پروژهٔ شخصی: پیج اینستاگرامی که محتواش خودکار ساخته می‌شه</li><li>هستهٔ برند و هویتت رو می‌نویسی: مخاطب، لحن، پیام، چیزی که تو رو از بقیه جدا می‌کنه</li><li>سیستم طراحی شخصی: رنگ، فونت، کاراکتر و استایل تصویری خودت</li><li>همه‌ش به شکل فایل‌هایی که مدل هر بار می‌خونه؛ از این به بعد هر خروجی، شبیه تو درمیاد</li></ul><p class="acc-out">خروجی این جلسه: برند گاید و سیستم طراحی شخصی تو، آمادهٔ استفاده برای مدل</p></div></details>
+            <details class="acc"><summary><span class="acc-num">۲</span><span class="acc-head"><span class="acc-title">محتوا و سناریویی که دیده می‌شه</span><span class="acc-date">یکشنبه ۲۹ آذر</span></span></summary><div class="acc-body"><p class="acc-sub">قبل از هر ویدیو، یه قصهٔ خوب</p><ul><li>انتخاب موضوع: چی ارزش ساختن داره</li><li>قلاب ۳ ثانیهٔ اول و ساختار ریلزی که تا آخر دیده می‌شه</li><li>سناریونویسی با <span lang="en">AI</span>، بدون این‌که متن ماشینی و بی‌روح دربیاد</li></ul><p class="acc-out">خروجی این جلسه: تقویم محتوا و اولین سناریوهای پیجت</p></div></details>
+          </div>
+          <div class="week"><p class="week-title"><b>هفتهٔ ۲</b> · خط تولید خودکار</p>
+            <details class="acc"><summary><span class="acc-num">۳</span><span class="acc-head"><span class="acc-title">کارخونهٔ محتوای شخصی</span><span class="acc-date">سه‌شنبه ۱ دی</span></span></summary><div class="acc-body"><p class="acc-sub">یه تیم ایجنت که برات محتوا می‌سازه</p><ul><li>طراحی خط تولید: از موضوع، تا سناریو، تا پرامپت، تا ویدیو</li><li>ساخت اسکیل‌ها و ایجنت‌ها با <span lang="en">Claude Code</span> روی برند خودت</li></ul><p class="acc-out">خروجی این جلسه: خط تولیدی که از یه موضوع، ویدیو تحویل می‌ده</p></div></details>
+            <details class="acc"><summary><span class="acc-num">۴</span><span class="acc-head"><span class="acc-title">پیجی که می‌چرخه</span><span class="acc-date">یکشنبه ۶ دی</span></span></summary><div class="acc-body"><p class="acc-sub">تولید محتوا خودکار، نقش تو کارگردانی و فیدبک</p><ul><li>اتصال خط تولید به پیج و برنامهٔ انتشار</li><li>تحلیل اینستاگرام و پیج با <span lang="en">Claude</span>: کدوم پست کار کرد، چرا، و قدم بعد چیه</li><li>حلقهٔ فیدبک: هر نظرت، خروجی بعدی رو بهتر می‌کنه</li><li>کنترل کیفیت؛ و تکرار همین سیستم برای چند پیج</li></ul><p class="acc-out">خروجی این جلسه: پیج زنده با اولین ویدیوهای خودکار</p></div></details>
+          </div>
+          <div class="week"><p class="week-title"><b>هفتهٔ ۳</b> · دانش فنی ویدیو با AI</p>
+            <details class="acc"><summary><span class="acc-num">۵</span><span class="acc-head"><span class="acc-title">مدل‌های ویدیوساز از درون</span><span class="acc-date">سه‌شنبه ۸ دی</span></span></summary><div class="acc-body"><p class="acc-sub">بفهم مدل چی می‌بینه، تا همون رو بهت بده</p><ul><li>مدل‌های ویدیوساز چطور کار می‌کنن و هر کدوم برای چه کاری</li><li>پیش‌نیازهای یه پرامپت ویدیو و پارامترهاش: سوژه، کنش، محیط، استایل، مدت، نسبت تصویر</li><li>زاویهٔ دوربین و اندازهٔ نما: از لانگ‌شات تا کلوزآپ، از پایین، از بالا، هم‌سطح چشم</li><li>لنز، فاصلهٔ کانونی و عمق میدان</li></ul><p class="acc-out">خروجی این جلسه: یه سکانس با زاویه‌های کنترل‌شده</p></div></details>
+            <details class="acc"><summary><span class="acc-num">۶</span><span class="acc-head"><span class="acc-title">کارگردانی تصویر و سبک</span><span class="acc-date">یکشنبه ۱۳ دی</span></span></summary><div class="acc-body"><p class="acc-sub">ویدیویی که هیچ‌کس نفهمه با <span lang="en">AI</span> ساخته شده</p><ul><li>حرکت دوربین: دالی، پن، تیلت، تراکینگ، کرین، دوربین روی دست</li><li>نورپردازی: کلید، پرکننده، نور پشت، ساعت طلایی، نور سینمایی</li><li>رنگ و حال‌وهوای تصویر، بافت و فیزیک واقعی</li><li>صدا، دیالوگ و افکت داخل کلیپ؛ ثابت نگه داشتن کاراکتر و استایل در همهٔ شات‌ها</li><li>سبک‌های انیمیشن: گلی، سه‌بعدی سینمایی، دوبعدی، انیمه، استاپ‌موشن، کاغذی؛ و ویدیوی واقعی‌نما</li><li>ضد «<span lang="en">AI</span> اسلاپ»: پرامپتی که خروجیش <span lang="en">AI</span> به نظر نرسه؛ نشونه‌های فیک بودن و راه حذف هر کدوم</li></ul><p class="acc-out">خروجی این جلسه: یه سکانس سینمایی کامل، در سبک دلخواهت</p></div></details>
+          </div>
+          <div class="week"><p class="week-title"><b>هفتهٔ ۴</b> · از ایده تا فیلم، و موشن با کد</p>
+            <details class="acc"><summary><span class="acc-num">۷</span><span class="acc-head"><span class="acc-title">از ایده تا استوری‌بورد</span><span class="acc-date">سه‌شنبه ۱۵ دی</span></span></summary><div class="acc-body"><p class="acc-sub">ایده‌ای که تبدیل به فیلم می‌شه</p><ul><li>ایده‌یابی و تبدیل ایده به تصویر و رفرنس</li><li>پرامپت ویدیو و استوری‌بورد شات به شات</li><li>کار با <span lang="en">Blender</span> برای چیدن صحنه و دوربین قبل از ساخت، و تسلط بیشتر روی مدل‌های ویدیوساز</li></ul><p class="acc-out">خروجی این جلسه: تیزر کامل از ایدهٔ خودت</p></div></details>
+            <details class="acc"><summary><span class="acc-num">۸</span><span class="acc-head"><span class="acc-title">موشن‌گرافیک با <span lang="en">Claude Code</span></span><span class="acc-date">یکشنبه ۲۰ دی</span></span></summary><div class="acc-body"><p class="acc-sub">موشن رو با کد بساز، نه با تایم‌لاین</p><ul><li>فرق موشن‌گرافیک با <span lang="en">Claude</span> با ویدیوسازی با مدل‌ها، و کِی کدوم</li><li>اسکیل‌هایی که خروجی رو حرفه‌ای می‌کنن و جزئیاتی که باید رعایت کرد</li><li>ترکیب موشن با کلیپ‌های مدل ویدیوساز؛ جمع‌بندی و نقشهٔ بعد از دوره</li></ul><p class="acc-out">خروجی این جلسه: یه موشن‌گرافیک کامل با برند خودت</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-text" lang="en" translate="no">GOALBALL 2026 · توپ درست، بازی بهتر · GOALBALL 2026 · توپ درست، بازی بهتر · GOALBALL 2026 · توپ درست، بازی بهتر ·</div>
+      <div class="marquee-text" lang="en" translate="no">MAHDI BUILDS · ویدیویی که فیک نیست · MAHDI BUILDS · ابزار رو همه دارن، کارگردانی رو نه · MAHDI BUILDS · ویدیویی که فیک نیست ·</div>
     </div>
 
-    <!-- دسته‌بندی توپ‌ها -->
-    <section class="reveal section-categories" id="categories" data-animation="stagger-up">
+    <!-- پروژه‌ها -->
+    <section class="reveal section-categories section-wide" id="projects" data-animation="stagger-up">
       <div class="section-inner-wide">
-        <p class="section-badge"><span lang="en">CATEGORIES</span><span>دسته‌بندی توپ‌ها</span></p>
-        <h2 class="section-heading">توپ مناسب تو کدام است؟</h2>
+        <p class="section-badge"><span lang="en">PROJECTS</span><span>چیزهایی که با خودت می‌بری</span></p>
+        <h2 class="section-heading">اینجا فقط گوش نمی‌دی؛ می‌سازی</h2>
+        <p class="section-body wide-intro">هر جلسه با هم ویدیو و سکانس می‌سازیم. ولی سه چیز هست که آخر دوره مال خودته و بعد از دوره هم برات کار می‌کنه.</p>
         <div class="cat-grid">
-          <a class="cat-cell" href="#consult" data-target="consult">
-            <span class="cat-media"><img src="assets/cat-training.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
-            <span class="cat-label">توپ تمرین<i>مناسب بازی روزانه و تمرین منظم</i><b class="cat-arrow" aria-hidden="true">←</b></span>
+          <a class="cat-cell" href="#price" data-target="price">
+            <span class="cat-media"><img src="assets/proj-page.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
+            <span class="cat-label">پیج اینستاگرام خودکار<i>پیجی روی برند خودت که محتواش رو خط تولید ایجنت‌ها می‌سازه؛ تو کارگردانی می‌کنی و فیدبک می‌دی.</i><b class="cat-arrow" aria-hidden="true">←</b></span>
           </a>
-          <a class="cat-cell" href="#consult" data-target="consult">
-            <span class="cat-media"><img src="assets/cat-kids.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
-            <span class="cat-label">توپ کودک و نوجوان<i>سبک، استاندارد و مناسب شروع حرفه‌ای</i><b class="cat-arrow" aria-hidden="true">←</b></span>
+          <a class="cat-cell" href="#price" data-target="price">
+            <span class="cat-media"><img src="assets/proj-teaser.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
+            <span class="cat-label">تیزر سینمایی از ایدهٔ خودت<i>از ایده تا استوری‌بورد تا فیلم نهایی؛ نمونه‌کاری که می‌تونی به مشتری نشون بدی.</i><b class="cat-arrow" aria-hidden="true">←</b></span>
           </a>
-          <a class="cat-cell" href="#consult" data-target="consult">
-            <span class="cat-media"><img src="assets/cat-gift.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
-            <span class="cat-label">توپ‌های هدیه<i>پیشنهاد ویژه Kick Off 2026 برای هدیه‌ای متفاوت</i><b class="cat-arrow" aria-hidden="true">←</b></span>
+          <a class="cat-cell" href="#price" data-target="price">
+            <span class="cat-media"><img src="assets/proj-motion.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></span>
+            <span class="cat-label">موشن‌گرافیک با <span lang="en">Claude Code</span><i>موشن برند خودت، ساخته‌شده با کد و اسکیل؛ بدون تایم‌لاین و نرم‌افزار سنگین.</i><b class="cat-arrow" aria-hidden="true">←</b></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- فرم مشاوره -->
-    <section class="reveal section-form" id="consult" data-animation="scale-up">
-      <div class="form-card">
-        <p class="section-badge"><span lang="en">ADVICE</span><span>مشاوره رایگان</span></p>
-        <h2 class="section-heading">برای زمین و سطح بازی‌ات پیشنهاد بگیر</h2>
-        <p class="form-intro">فرم را پر کن؛ کارشناس گُل‌بال با یک پیشنهاد دقیق (نه لزوماً گران‌ترین مدل) باهات تماس می‌گیرد.</p>
-        <form id="consult-form" novalidate>
-          <p class="form-note">فیلدهای ستاره‌دار (<b>*</b>) الزامی هستند.</p>
-          <div class="field">
-            <label for="f-name">نام و نام خانوادگی <b aria-hidden="true">*</b></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
-            <p class="field-error" id="err-name" aria-live="polite"></p>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-age">سن بازیکن</label>
-              <input id="f-age" name="age" type="number" min="3" max="90" inputmode="numeric">
-            </div>
-            <div class="field">
-              <label for="f-pitch">نوع زمین</label>
-              <select id="f-pitch" name="pitch">
-                <option value="">انتخاب کن…</option>
-                <option>چمن طبیعی</option>
-                <option>چمن مصنوعی</option>
-                <option>سالن</option>
-                <option>آسفالت و خاکی</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-goal">هدف خرید</label>
-              <select id="f-goal" name="goal">
-                <option value="">انتخاب کن…</option>
-                <option>تمرین</option>
-                <option>مسابقه</option>
-                <option>کودک و نوجوان</option>
-                <option>هدیه</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-budget">بودجه حدودی</label>
-              <select id="f-budget" name="budget">
-                <option value="">انتخاب کن…</option>
-                <option>اقتصادی</option>
-                <option>استاندارد</option>
-                <option>پریمیوم</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-phone">شماره تماس <b aria-hidden="true">*</b></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
-                   dir="ltr" required aria-describedby="hint-phone err-phone">
-            <p class="field-hint" id="hint-phone">مثال: ۰۹۱۲ ۱۲۳ ۴۵۶۷</p>
-            <p class="field-error" id="err-phone" aria-live="polite"></p>
-          </div>
-          <button class="pill pill-filled form-submit" type="submit">
-            <span class="btn-label">برای زمینت پیشنهاد بگیر</span>
-            <span class="btn-spinner" aria-hidden="true"></span>
-          </button>
-          <p class="form-success" id="form-success" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- تماس + فوتر -->
-    <section class="reveal section-contact" id="contact" data-animation="fade-up">
+    <!-- نمونه‌کار خودم -->
+    <section class="reveal section-wide" id="work" data-animation="fade-up">
       <div class="section-inner-wide">
-        <p class="section-badge"><span lang="en">CONTACT</span><span>تماس و آدرس</span></p>
-        <h2 class="section-heading">فروشگاه گُل‌بال تهران</h2>
-        <ul class="contact-grid">
-          <li><span class="c-label">آدرس</span><span class="c-value">تهران، خیابان آزادی، نبش کوچه ورزش، پلاک ۱۲</span></li>
-          <li><span class="c-label">تلفن</span><a class="c-value" href="tel:+982112345678" dir="ltr">۰۲۱ ۱۲۳۴ ۵۶۷۸</a></li>
-          <li><span class="c-label">واتساپ</span><a class="c-value" href="https://wa.me/989120000000" dir="ltr">۰۹۱۲ ۰۰۰ ۰۰۰۰</a></li>
-          <li><span class="c-label">ساعت کاری</span><span class="c-value">شنبه تا پنجشنبه، ۱۰ صبح تا ۹ شب</span></li>
-          <li><span class="c-label">اینستاگرام</span><a class="c-value" href="https://instagram.com/goalball.store" dir="ltr" lang="en">@goalball.store</a></li>
-          <li><span class="c-label">وب‌سایت</span><a class="c-value" href="https://goalball.ir" dir="ltr" lang="en">goalball.ir</a></li>
+        <p class="section-badge"><span lang="en">MY WORK</span><span>کار واقعی، نه ادعا</span></p>
+        <h2 class="section-heading">چیزهایی که با همین روش ساختم</h2>
+        <p class="section-body wide-intro">همهٔ این‌ها با همون خط تولیدی ساخته شدن که توی دوره با هم می‌سازیم.</p>
+        <ul class="work-grid">
+          <li class="work-cell"><img src="assets/work/work-1.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: ریلز موشن آموزشی"></li>
+          <li class="work-cell"><img src="assets/work/work-2.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: فیلم کوتاه سینمایی"></li>
+          <li class="work-cell"><img src="assets/work/work-3.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: فیلم معرفی محصول"></li>
+          <li class="work-cell"><img src="assets/work/work-4.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: ریلز موشن"></li>
+          <li class="work-cell"><img src="assets/work/work-5.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: ریلز خبری موشن"></li>
         </ul>
       </div>
     </section>
 
-    </div><!-- /journey-zone -->
+    <!-- چی گیرت میاد + قیمت (در حال تکمیل) -->
+    <section class="reveal section-form" id="price" data-animation="scale-up">
+      <div class="form-card price-card">
+        <p class="section-badge"><span lang="en">ENROLL</span><span>ثبت‌نام دورهٔ اول</span></p>
+        <h2 class="section-heading">با ثبت‌نام، این‌ها مال توئه</h2>
+        <ul class="check-list">
+          <li>۸ جلسهٔ زندهٔ ۲ تا ۲٫۵ ساعته روی <span lang="en">Google Meet</span></li>
+          <li>ضبط کامل همهٔ جلسه‌ها برای مرور</li>
+          <li>برند گاید و سیستم طراحی شخصی خودت، آمادهٔ استفاده برای مدل</li>
+          <li>خط تولید خودکار محتوا و پیج اینستاگرامی که با <span lang="en">AI</span> می‌چرخه</li>
+          <li>تیزر سینمایی و موشن‌گرافیک با برند خودت</li>
+          <li class="tbd">[در حال تکمیل: بونوس‌ها و کامیونیتی بعد از دوره]</li>
+        </ul>
+        <p class="price-tag tbd">[قیمت: در حال تکمیل]</p>
+        <a class="pill pill-filled form-submit" href="#price" aria-disabled="true">پرداخت و ثبت‌نام (به‌زودی)</a>
+        <p class="form-intro price-note">اشتراک ابزارهای <span lang="en">AI</span> (مثل <span lang="en">Claude</span> و اعتبار مدل‌های ویدیوساز) جدا از هزینهٔ دوره‌ست و به عهدهٔ خودته.</p>
+      </div>
+    </section>
 
+    <!-- این دوره برای منه؟ (پیش‌نویس) -->
+    <section class="reveal section-content align-right" id="fit" data-animation="slide-right">
+      <div class="section-inner">
+        <p class="section-badge"><span lang="en">IS IT FOR ME</span><span>قبل از ثبت‌نام</span></p>
+        <h2 class="section-heading">این دوره برای منه؟</h2>
+        <p class="section-body"><b>برای توئه اگه</b> با <span lang="en">Claude Code</span>، وایب‌کدینگ یا ساخت ایجنت آشنایی داری و حالا می‌خوای ویدیو و موشن حرفه‌ای بسازی؛ برای پیج خودت، برای مشتری، یا برای محصولت.</p>
+        <p class="section-body"><b>چی لازم داری:</b> یه لپ‌تاپ، اشتراک <span lang="en">Claude</span>، اعتبار یه مدل ویدیوساز، و هفته‌ای دو جلسه وقت به‌علاوهٔ زمان تمرین.</p>
+        <p class="section-body"><b>چی لازم نداری:</b> تجربهٔ تدوین، فیلم‌برداری یا نرم‌افزارهای سنگین موشن.</p>
+        <p class="section-body tbd">[در حال تکمیل: ساعت تمرین هفتگی و چند جملهٔ صادقانه]</p>
+      </div>
+    </section>
+
+    <!-- من کی‌ام (پیش‌نویس) -->
+    <section class="reveal section-content align-left" id="about" data-animation="fade-up">
+      <div class="section-inner">
+        <p class="section-badge"><span lang="en">ABOUT</span><span>کی قراره کنارت باشه؟</span></p>
+        <h2 class="section-heading">محمدمهدی پورسلیمانی</h2>
+        <p class="section-body">خودآموز شروع کردم: اول طراحی سایت، بعد سایت‌های کدنویسی‌شده، و حالا حدود دو ساله روی <span lang="en">AI</span> و نوشتن اسکیل کار می‌کنم. بیشترین وقتم صرف ساخت ویدیو با مدل‌های ویدیوساز می‌شه: اکسپلینر، تبلیغاتی، تیزر.</p>
+        <p class="section-body">هم‌بنیان‌گذار مهدیار هوش‌افزا هستم؛ شرکتی خانوادگی که پدرم بنیان گذاشت. ساکن ترکیه‌ام و با کسب‌وکارهای فارسی‌زبان از ایران تا انگلیس کار می‌کنم.</p>
+        <p class="section-body tbd">[در حال تکمیل: عکس و جزئیات بیشتر]</p>
+      </div>
+    </section>
+
+    <!-- سؤال‌های متداول (پیش‌نویس) -->
+    <section class="reveal section-wide" id="faq" data-animation="fade-up">
+      <div class="section-inner-wide narrow">
+        <p class="section-badge"><span lang="en">FAQ</span><span>سؤال‌های متداول</span></p>
+        <h2 class="section-heading">قبل از ثبت‌نام، اینا رو بدون</h2>
+        <div class="acc-list">
+          <details class="acc"><summary><span>اگه جلسه‌ای رو از دست بدم چی؟</span></summary><div class="acc-body"><p>همهٔ جلسه‌ها ضبط می‌شن و هر وقت خواستی می‌تونی مرورشون کنی.</p></div></details>
+          <details class="acc"><summary><span>باید برنامه‌نویس باشم؟</span></summary><div class="acc-body"><p>نه. آشنایی با <span lang="en">Claude Code</span> و وایب‌کدینگ کافیه؛ بقیه رو قدم به قدم با هم می‌سازیم.</p></div></details>
+          <details class="acc"><summary><span>هزینهٔ ابزارها چقدره؟</span></summary><div class="acc-body"><p>اشتراک <span lang="en">Claude</span> و اعتبار مدل‌های ویدیوساز جدا از هزینهٔ دوره‌ست. توی جلسهٔ اول با هم ابزارها رو آماده می‌کنیم و راه مدیریت هزینهٔ اعتبار رو هم یاد می‌گیری.</p></div></details>
+          <details class="acc"><summary><span>کلاس‌ها به وقت کجاست؟</span></summary><div class="acc-body"><p>یکشنبه‌ها و سه‌شنبه‌ها ساعت ۱۹:۳۰ به وقت ایران، یعنی ۱۹:۰۰ ترکیه و ۱۶:۰۰ لندن.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- تماس -->
+    <section class="reveal section-contact section-wide" id="contact" data-animation="fade-up">
+      <div class="section-inner-wide">
+        <p class="section-badge"><span lang="en">CONTACT</span><span>هنوز سؤال داری؟</span></p>
+        <h2 class="section-heading">پیام بده، خودم جواب می‌دم</h2>
+        <ul class="contact-grid">
+          <li><span class="c-label">تلگرام</span><span class="c-value tbd">[در حال تکمیل]</span></li>
+          <li><span class="c-label">واتساپ</span><span class="c-value tbd">[در حال تکمیل]</span></li>
+          <li><span class="c-label">اینستاگرام</span><span class="c-value tbd">[در حال تکمیل]</span></li>
+        </ul>
+      </div>
+    </section>
+  </div><!-- /journey-zone -->
   </main>
 
-  <!-- m8: فوتر به‌عنوان لندمارک contentinfo خارج از main -->
   <footer class="site-footer">
-    <p class="footer-word" lang="en" translate="no" aria-hidden="true">GOALBALL</p>
-    <p class="footer-sign">هر بازی با یک توپ درست شروع می‌شود.</p>
-    <p class="footer-legal">الهام‌گرفته از انرژی جام جهانی ۲۰۲۶؛ بدون وابستگی یا نشان رسمی.</p>
+    <p class="footer-word" lang="en" translate="no" aria-hidden="true">MAHDI BUILDS</p>
+    <p class="footer-sign">ابزار رو همه دارن؛ کارگردانی رو نه.</p>
+    <p class="footer-legal">© ۱۴۰۵ محمدمهدی پورسلیمانی</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
