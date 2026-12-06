@@ -1,43 +1,55 @@
 /* ============================================================
-   GoalBall 2026 v2 — skin از DESIGN.md (برند = رنگ/فونت، Cassette = حس)
+   لندینگ دورهٔ محمدمهدی — اسکلت GoalBall، پوست از DESIGN.md (D32–D37)
    جریان عادی صفحه + سکشن ویدیوی اسکرول‌محور + کرسر توپ
    ============================================================ */
 
-/* فونت کلمه — CDN (D5/D14) */
+/* فونت YekanBakh — سلف‌هاست (D35) */
 @font-face {
-  font-family: 'Kalameh';
-  src: url('https://cdn.jsdelivr.net/gh/puya-pro/kalameh_font@main/KalamehWeb-Regular.woff2') format('woff2');
+  font-family: 'YekanBakh';
+  src: url('../assets/fonts/YekanBakhFaNum-Regular.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: 'Kalameh';
-  src: url('https://cdn.jsdelivr.net/gh/puya-pro/kalameh_font@main/KalamehWeb-Medium.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap;
+  font-family: 'YekanBakh';
+  src: url('../assets/fonts/YekanBakhFaNum-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: 'Kalameh';
-  src: url('https://cdn.jsdelivr.net/gh/puya-pro/kalameh_font@main/KalamehWeb-Black.woff2') format('woff2');
+  font-family: 'YekanBakh';
+  src: url('../assets/fonts/YekanBakhFaNum-ExtraBold.woff2') format('woff2');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('../assets/fonts/YekanBakhFaNum-Black.woff2') format('woff2');
   font-weight: 900; font-style: normal; font-display: swap;
 }
 
 :root {
-  /* Colors — برند GoalBall */
-  --color-navy: #0B1026;
-  --color-white: #F7FAFC;
-  --color-yellow: #FFD400;
-  --color-blue: #0066FF;
-  --color-blue-hover: #0052CC;
-  --color-red: #FF2D2D;
-  --color-green: #00C853;
-  --color-line: #1C2340;
-  --color-line-strong: #6B7694; /* بوردر فیلدها — ≥3:1 روی پرکننده فیلد (M1 ممیزی v2) */
-  --color-muted: #C9CFDD;
-  --color-surface: #10152A; /* معادل مات rgba(247,250,252,.02) روی Navy — مات تا خط سفر پشت کارت‌ها پنهان بماند */
+  /* Colors — برند محمدمهدی (tokens.json) */
+  --color-navy: #051939;
+  --color-white: #FDFDFD;
+  --color-cream: #F0EBE5;
+  --color-coral: #FF6B57;
+  --color-coral-hover: #FF8371;
+  --color-teal: #059B9A;
+  --color-gray: #585A5D;
+  /* تون‌های مشتق وب */
+  --color-surface: #0A1F44;
+  --color-line: #13294D;
+  --color-line-strong: #6E7F9C;
+  --color-muted: #B9C2D3;
+  /* نام‌های قدیمی اسکلت → نقش جدید (تا کد اسکلت دست نخورد) */
+  --color-yellow: var(--color-teal);
+  --color-blue: var(--color-coral);
+  --color-blue-hover: var(--color-coral-hover);
+  --color-red: var(--color-cream);
+  --color-green: var(--color-teal);
 
-  /* Fonts — برند GoalBall */
-  --font-fa-display: 'Kalameh', 'Vazirmatn', system-ui, sans-serif;
-  --font-fa-body: 'Vazirmatn', system-ui, sans-serif;
-  --font-en-display: 'Space Grotesk', 'Noto Sans Display', sans-serif;
+  /* Fonts */
+  --font-fa-display: 'YekanBakh', system-ui, sans-serif;
+  --font-fa-body: 'YekanBakh', system-ui, sans-serif;
+  --font-en-display: 'Inter', system-ui, sans-serif;
 
   /* Spacing — Cassette (پایه 4px) */
   --sp-4: 4px; --sp-8: 8px; --sp-12: 12px; --sp-16: 16px; --sp-20: 20px;
@@ -47,7 +59,8 @@
 
   /* Radius — امضای Cassette */
   --radius-pill: 900px;
-  --radius-card: 0px;
+  --radius-card: 6px;
+  --radius-media: 0px;
 }
 
 /* ---------- Reset / پایه ---------- */
@@ -66,20 +79,8 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--color-yellow); color: var(--color-navy); }
+::selection { background: var(--color-coral); color: var(--color-navy); }
 :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
-
-/* ---------- کرسر توپ فوتبال (D24) — CSS خالص، fallback همیشه در انتها ----------
-   فقط برای پوینتر دقیق و بدون ترجیح کنتراست/رنگ اجباری (m5 ممیزی) */
-@media (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
-  html {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='11' fill='%23F7FAFC' stroke='%230B1026' stroke-width='2'/%3E%3Cpolygon points='15,10 19.6,13.4 17.9,18.7 12.1,18.7 10.4,13.4' fill='%230B1026'/%3E%3Cg stroke='%230B1026' stroke-width='1.5'%3E%3Cline x1='15' y1='10' x2='15' y2='4.5'/%3E%3Cline x1='19.6' y1='13.4' x2='24.7' y2='11.7'/%3E%3Cline x1='17.9' y1='18.7' x2='21' y2='23.2'/%3E%3Cline x1='12.1' y1='18.7' x2='9' y2='23.2'/%3E%3Cline x1='10.4' y1='13.4' x2='5.3' y2='11.7'/%3E%3C/g%3E%3C/svg%3E") 15 15, auto;
-  }
-  a, button, select, label, .pill, .cat-cell, .nav-toggle {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='15' fill='none' stroke='%23FFD400' stroke-width='2.4'/%3E%3Ccircle cx='17' cy='17' r='10' fill='%23F7FAFC' stroke='%230B1026' stroke-width='1.8'/%3E%3Cpolygon points='17,12.6 21,15.5 19.5,20.1 14.5,20.1 13,15.5' fill='%230B1026'/%3E%3Cg stroke='%230B1026' stroke-width='1.3'%3E%3Cline x1='17' y1='12.6' x2='17' y2='7.8'/%3E%3Cline x1='21' y1='15.5' x2='25.4' y2='14'/%3E%3Cline x1='19.5' y1='20.1' x2='22.2' y2='24'/%3E%3Cline x1='14.5' y1='20.1' x2='11.8' y2='24'/%3E%3Cline x1='13' y1='15.5' x2='8.6' y2='14'/%3E%3C/g%3E%3C/svg%3E") 17 17, pointer;
-  }
-  input[type="text"], input[type="tel"], input[type="number"], input[type="email"], textarea { cursor: text; }
-}
 
 /* ابزارها */
 .sr-only {
@@ -114,9 +115,9 @@ body::after {
 }
 .pill:hover, .pill:focus-visible { translate: 0 -2px; }
 .pill:active { transform: scale(.96); translate: 0 0; }
-.pill-outline { border: 1px solid var(--color-yellow); color: var(--color-yellow); background: transparent; }
-.pill-outline:hover, .pill-outline:focus-visible { background: rgba(255, 212, 0, .12); }
-.pill-filled { border: 1px solid var(--color-blue); background: var(--color-blue); color: #fff; }
+.pill-outline { border: 1px solid var(--color-teal); color: var(--color-white); background: transparent; }
+.pill-outline:hover, .pill-outline:focus-visible { background: rgba(5, 155, 154, .14); }
+.pill-filled { border: 1px solid var(--color-coral); background: var(--color-coral); color: var(--color-navy); font-weight: 700; }
 .pill-filled:hover, .pill-filled:focus-visible { background: var(--color-blue-hover); border-color: var(--color-blue-hover); }
 
 /* ---------- بج سکشن ---------- */
@@ -142,16 +143,14 @@ body::after {
   letter-spacing: .04em; color: var(--color-yellow);
   display: inline-flex; align-items: center; gap: 2px; min-height: 44px;
 }
-.brand-mark b { color: var(--color-white); margin-inline-start: .3em; }
-.brand-ball {
-  display: inline-block; width: .58em; height: .58em; margin: 0 .05em;
-  border-radius: 50%; border: .09em solid currentColor;
-  transition: rotate .6s ease-out; /* توپ برند با هاور آرام می‌غلتد */
-  background:
-    radial-gradient(circle at 50% 42%, transparent 54%, currentColor 56% 62%, transparent 64%),
-    conic-gradient(currentColor 0 8%, transparent 8% 28%, currentColor 28% 34%, transparent 34% 62%, currentColor 62% 68%, transparent 68% 100%);
+.brand-mark b { color: var(--color-white); margin-inline-start: .3em; font-weight: 700; }
+.brand-ball { /* نقطهٔ «ضبط» — نشانهٔ ویدیو، جای توپ GoalBall */
+  display: inline-block; width: .42em; height: .42em; margin-inline-end: .35em;
+  border-radius: 50%; background: var(--color-coral);
+  box-shadow: 0 0 0 .14em rgba(255, 107, 87, .25);
+  transition: scale .4s ease-out;
 }
-.brand-mark:hover .brand-ball, .brand-mark:focus-visible .brand-ball { rotate: 180deg; }
+.brand-mark:hover .brand-ball, .brand-mark:focus-visible .brand-ball { scale: 1.3; }
 .pill-cluster { display: flex; flex-wrap: wrap; gap: var(--sp-8); justify-content: center; }
 .nav-toggle { display: none; }
 
@@ -162,7 +161,7 @@ body::after {
     display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
     position: fixed; top: 0; inset-inline: 0; z-index: 100; min-height: 56px;
     padding: var(--sp-8) var(--sp-16);
-    background: rgba(11, 16, 38, .92);
+    background: rgba(5, 25, 57, .92);
     border-bottom: 1px solid var(--color-line);
     translate: 0 -110%;
     transition: translate .3s ease-out;
@@ -182,21 +181,25 @@ body::after {
   position: sticky; top: 0; /* ویدیو رویش می‌لغزد؛ top در JS برای زوم بالا جبران می‌شود (F4) */
   padding: var(--sp-48) var(--sp-24) var(--sp-64);
   background:
-    linear-gradient(rgba(11, 16, 38, .75), rgba(11, 16, 38, .84)),
+    linear-gradient(rgba(5, 25, 57, .75), rgba(5, 25, 57, .84)),
     url('../assets/hero.jpg') center / cover no-repeat;
 }
 .hero-heading {
   font-family: var(--font-fa-display); font-weight: 900;
   font-size: clamp(34px, min(8.6vw, 12.5vh), 120px);
-  line-height: 1.25; max-width: 15ch; margin-bottom: var(--sp-24);
+  line-height: 1.3; max-width: 16ch; margin-bottom: var(--sp-24);
 }
 .hero-heading .w { display: inline-block; }
-.hero-heading .hl { color: var(--color-yellow); }
+.hero-heading .hl { color: var(--color-coral); }
 .hero-tagline {
-  max-width: 52ch; color: var(--color-muted); font-size: clamp(15px, 1.4vw, 19px);
+  max-width: 52ch; color: var(--color-cream); font-size: clamp(15px, 1.4vw, 19px);
   margin-bottom: var(--sp-32);
 }
 .hero-cta { font-size: 16px; padding: var(--sp-12) var(--sp-48); }
+.hero-meta {
+  max-width: 62ch; font-size: 13px; line-height: 1.9; color: var(--color-cream);
+  margin: calc(-1 * var(--sp-16)) 0 var(--sp-24);
+}
 .label-row {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
   gap: var(--sp-8) var(--sp-32); margin-top: var(--sp-48);
@@ -235,7 +238,7 @@ body::after {
 #canvas { width: 100%; height: 100%; display: block; }
 .video-badge {
   position: absolute; bottom: var(--sp-24); inset-inline-start: var(--sp-24);
-  margin: 0; background: rgba(11, 16, 38, .85);
+  margin: 0; background: rgba(5, 25, 57, .85);
 }
 .video-progress {
   position: absolute; bottom: 0; inset-inline: 0; height: 3px;
@@ -256,10 +259,10 @@ body::after {
 }
 .journey-ball { opacity: 0; } /* پس از ساخت مسیر در JS دیده می‌شود */
 /* بج سکشن‌های وسط‌چین روی بدنه صفحه — پس‌زمینه مات تا خط از پشت متن رد نشود */
-.section-categories .section-badge, .section-contact .section-badge { background: var(--color-navy); }
-.journey-ball circle { fill: var(--color-white); stroke: var(--color-navy); stroke-width: 2; }
-.journey-ball polygon { fill: var(--color-navy); }
-.journey-stitch line { stroke: var(--color-navy); stroke-width: 1.6; }
+.section-wide .section-badge { background: var(--color-navy); }
+.journey-ball .reel-outer { fill: var(--color-navy); stroke: var(--color-teal); stroke-width: 2.5; }
+.journey-ball .reel-hub { fill: var(--color-coral); }
+.journey-ball .reel-holes circle { fill: var(--color-teal); opacity: .8; }
 
 /* ---------- سکشن‌های جریان عادی ---------- */
 .reveal { padding-block: var(--sp-64); scroll-margin-top: var(--sp-24); }
@@ -280,9 +283,9 @@ body::after {
   font-size: clamp(28px, 3.6vw, 56px); line-height: 1.3; margin-bottom: var(--sp-20);
 }
 .hero-heading, .section-heading { text-wrap: balance; }
-.section-body { font-size: clamp(15px, 1.25vw, 18px); max-width: 46ch; }
+.section-body { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; max-width: 46ch; }
 .section-body + .section-body { margin-top: var(--sp-16); }
-.section-note { color: var(--color-yellow); font-weight: 500; }
+.section-note { color: var(--color-teal); font-weight: 500; }
 .story-img { margin-top: var(--sp-24); border: 1px solid var(--color-line); width: 100%; }
 
 /* ---------- نوار marquee در جریان صفحه ---------- */
@@ -294,12 +297,11 @@ body::after {
   white-space: nowrap; display: inline-block; will-change: transform;
   font-family: var(--font-en-display); font-weight: 700;
   font-size: 9vw; line-height: 1.05; /* بدون tracking — متن مارکی بخش فارسی هم دارد (F7 ممیزی) */
-  color: transparent; -webkit-text-stroke: 1px rgba(255, 212, 0, .55);
+  color: transparent; -webkit-text-stroke: 1px rgba(5, 155, 154, .7);
 }
 
 /* ---------- دسته‌بندی — کارت‌های بازسازی‌شده + هاور خلاقانه (D23) ---------- */
-.section-categories .section-inner-wide,
-.section-contact .section-inner-wide {
+.section-wide .section-inner-wide {
   max-width: 1100px; margin-inline: auto; text-align: center; padding-inline: var(--sp-24);
 }
 .cat-grid {
@@ -366,7 +368,7 @@ body::after {
 .field:focus-within label { color: var(--color-yellow); } /* واکنش ظریف فرم به فوکوس */
 .field input, .field select {
   width: 100%; min-height: 48px; padding: var(--sp-8) var(--sp-12);
-  background: rgba(247, 250, 252, .05); color: var(--color-white);
+  background: rgba(253, 253, 253, .05); color: var(--color-white);
   border: 1px solid var(--color-line-strong); border-radius: var(--radius-card);
   font-family: var(--font-fa-body); font-size: 16px;
   transition: border-color .2s ease-out, background-color .2s ease-out;
@@ -375,14 +377,14 @@ body::after {
 .field select option { background-color: var(--color-navy); color: var(--color-white); }
 .field select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23FFD400' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23059B9A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-position: left 14px center;
   background-repeat: no-repeat;
   padding-inline-end: var(--sp-12);
 }
 .field input:focus-visible, .field select:focus-visible {
   outline: 3px solid var(--color-yellow); outline-offset: 2px; border-color: var(--color-yellow);
-  background-color: rgba(247, 250, 252, .08);
+  background-color: rgba(253, 253, 253, .08);
 }
 .field input.invalid { border-color: var(--color-red); }
 .field-error { min-height: 20px; font-size: 12px; color: var(--color-red); margin-top: var(--sp-4); }
@@ -391,7 +393,7 @@ body::after {
 .form-submit[disabled] { opacity: .5; }
 .btn-spinner {
   display: none; width: 18px; height: 18px; margin-inline-start: var(--sp-8);
-  border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%;
+  border: 2px solid rgba(5,25,57,.35); border-top-color: var(--color-navy); border-radius: 50%;
   animation: spin .7s linear infinite;
 }
 .form-submit.loading .btn-spinner { display: inline-block; }
@@ -423,8 +425,8 @@ body::after {
 .contact-grid a.c-value:hover, .contact-grid a.c-value:focus-visible { color: var(--color-yellow); translate: -3px 0; }
 .site-footer { text-align: center; padding-inline: var(--sp-24); }
 .footer-word {
-  font-family: var(--font-en-display); font-weight: 700; font-size: 16vw; line-height: 1;
-  margin-top: var(--sp-48); color: transparent; -webkit-text-stroke: 1px rgba(255, 212, 0, .5);
+  font-family: var(--font-en-display); font-weight: 700; font-size: 11.5vw; line-height: 1; white-space: nowrap;
+  margin-top: var(--sp-48); color: transparent; -webkit-text-stroke: 1px rgba(5, 155, 154, .6);
   user-select: none;
 }
 .footer-sign { font-family: var(--font-fa-display); font-weight: 500; font-size: clamp(16px, 2vw, 24px); margin-top: var(--sp-16); }
@@ -470,7 +472,7 @@ body::after {
   .brand-ball, .field label, .field input, .field select,
   .contact-grid a.c-value, .mini-header { transition: none; }
   .pill:hover, .pill:focus-visible { translate: none; }
-  .brand-mark:hover .brand-ball, .brand-mark:focus-visible .brand-ball { rotate: none; }
+  .brand-mark:hover .brand-ball, .brand-mark:focus-visible .brand-ball { scale: none; }
   .contact-grid a.c-value:hover, .contact-grid a.c-value:focus-visible { translate: none; }
   .msg-in { animation: none; }
   .btn-spinner { animation-duration: 1.5s; }
@@ -481,3 +483,79 @@ body::after {
   .journey { display: none; } /* F6: backstop مستقل از JS */
 }
 .form-submit[aria-disabled="true"] { opacity: .5; }
+
+/* ---------- لندینگ دوره: قطعه‌های جدید با همان پوست (D32) ---------- */
+.section-inner { border-radius: var(--radius-card); }
+.section-wide { scroll-margin-top: var(--sp-24); }
+.section-inner-wide.narrow { max-width: 820px; }
+.wide-intro { margin: 0 auto; color: var(--color-cream); max-width: 56ch; }
+.signature { margin-top: var(--sp-24); font-family: var(--font-fa-display); font-weight: 800; font-size: 18px; }
+.tbd { color: var(--color-muted); font-style: normal; border: 1px dashed var(--color-line-strong); border-radius: var(--radius-card); padding: var(--sp-4) var(--sp-12); display: inline-block; }
+
+/* عددهای کلیدی — شمارش با اسکرول */
+.stat-grid { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-line); border: 1px solid var(--color-line); border-radius: var(--radius-card); overflow: hidden; }
+.stat { background: var(--color-navy); padding: var(--sp-24) var(--sp-20); }
+.stat b { display: block; font-family: var(--font-fa-display); font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.1; color: var(--color-white); }
+.stat-label { display: block; font-weight: 700; font-size: 15px; margin-top: var(--sp-8); color: var(--color-teal); }
+.stat i { display: block; font-style: normal; font-size: 13px; line-height: 1.7; color: var(--color-muted); margin-top: var(--sp-4); }
+
+/* سرفصل — آکاردئون native (details) برای دسترس‌پذیری کامل */
+.week-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-32) var(--sp-24); margin-top: var(--sp-48); text-align: start; }
+.week-title { font-size: 14px; color: var(--color-muted); margin-bottom: var(--sp-12); padding-bottom: var(--sp-8); border-bottom: 1px solid var(--color-line); }
+.week-title b { color: var(--color-teal); font-weight: 700; }
+.acc { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); margin-bottom: var(--sp-12); transition: border-color .2s ease-out; }
+.acc[open], .acc:hover { border-color: var(--color-teal); }
+.acc summary { list-style: none; display: flex; align-items: center; gap: var(--sp-16); min-height: 64px; padding: var(--sp-12) var(--sp-16); cursor: pointer; position: relative; padding-inline-end: var(--sp-48); }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; position: absolute; inset-inline-end: var(--sp-16); font-family: var(--font-en-display); font-size: 22px; color: var(--color-teal); transition: rotate .25s ease-out; }
+.acc[open] summary::after { rotate: 45deg; }
+.acc summary:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; border-radius: var(--radius-card); }
+.acc-num { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--color-teal); font-weight: 800; font-size: 16px; }
+.acc[open] .acc-num { background: var(--color-teal); color: var(--color-navy); }
+.acc-head { display: flex; flex-direction: column; }
+.acc-title { font-family: var(--font-fa-display); font-weight: 800; font-size: 17px; line-height: 1.5; }
+.acc-date { font-size: 12px; color: var(--color-muted); }
+.acc-body { padding: 0 var(--sp-20) var(--sp-20); padding-inline-start: calc(var(--sp-16) + 40px + var(--sp-16)); }
+.acc-body p, .acc-body li { font-size: 14px; line-height: 1.9; }
+.acc-sub { font-weight: 700; color: var(--color-cream); margin-bottom: var(--sp-8); }
+.acc-body ul { list-style: none; }
+.acc-body li { position: relative; padding-inline-start: var(--sp-16); color: var(--color-muted); }
+.acc-body li::before { content: ""; position: absolute; inset-inline-start: 0; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-teal); }
+.acc-out { margin-top: var(--sp-12); padding: var(--sp-8) var(--sp-12); border-inline-start: 2px solid var(--color-coral); background: rgba(255, 107, 87, .08); font-weight: 700; color: var(--color-white); }
+#faq .acc summary { min-height: 56px; font-weight: 700; }
+#faq .acc-body { padding-inline-start: var(--sp-20); }
+#faq .acc-body p { color: var(--color-cream); }
+.acc-list { margin-top: var(--sp-32); text-align: start; }
+
+/* نمونه‌کارها — قاب‌های عمودی ۹:۱۶، گوشهٔ تیز (تصویر = 0) */
+.work-grid { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-16); margin-top: var(--sp-32); }
+.work-cell { aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); transition: translate .3s cubic-bezier(.2, .8, .2, 1), border-color .2s ease-out; }
+.work-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.work-cell:hover { translate: 0 -6px; border-color: var(--color-teal); }
+.work-cell:hover img { transform: scale(1.05); }
+
+/* کارت قیمت (جای کارت فرم) */
+.price-card { border-radius: var(--radius-card); text-align: start; }
+.price-card .section-heading { font-size: clamp(26px, 3vw, 40px); }
+.check-list { list-style: none; margin-bottom: var(--sp-24); }
+.check-list li { position: relative; padding-inline-start: var(--sp-32); margin-bottom: var(--sp-12); font-size: 15px; line-height: 1.8; }
+.check-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .35em; width: 18px; height: 18px; border-radius: 50%; background: var(--color-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2 7.8 12 13 6.5' fill='none' stroke='%23051939' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.check-list li.tbd::before { display: none; }
+.check-list li.tbd { padding-inline-start: var(--sp-12); }
+.price-tag { font-family: var(--font-fa-display); font-weight: 900; font-size: 22px; margin-bottom: var(--sp-16); }
+.price-note { margin-top: var(--sp-16); margin-bottom: 0; }
+.price-card .form-submit { width: 100%; min-height: 52px; }
+
+@media (max-width: 900px) {
+  .week-list { grid-template-columns: 1fr; margin-top: var(--sp-32); }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-grid li:last-child { display: none; }
+  .stat { padding: var(--sp-16); }
+  .acc-body { padding-inline-start: var(--sp-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc, .acc summary::after, .work-cell, .work-cell img { transition: none; }
+  .work-cell:hover { translate: none; }
+  .work-cell:hover img { transform: none; }
+}
+
