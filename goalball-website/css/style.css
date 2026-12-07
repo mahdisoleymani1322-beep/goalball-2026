@@ -124,30 +124,31 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .band-navy { background: var(--navy); color: var(--white); }
 .hero {
   position: relative; overflow: hidden;
-  padding: 120px 24px 150px;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center; text-align: center;
+  padding: 120px 24px 170px;
   background:
-    radial-gradient(900px 500px at 18% 70%, rgba(0, 102, 255, .28), transparent 65%),
-    radial-gradient(700px 420px at 85% 10%, rgba(19, 181, 166, .14), transparent 60%),
+    linear-gradient(180deg, rgba(11, 16, 38, .78) 0%, rgba(11, 16, 38, .80) 70%, rgba(11, 16, 38, .96) 100%),
+    url('../assets/hero.jpg') center / cover no-repeat,
     var(--navy);
 }
-.hero-in { max-width: var(--wrap); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: 32px; }
-.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; }
-.chip-live { background: rgba(247, 250, 252, .08); border: 1px solid var(--navy-line); color: var(--white); }
-.chip-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(19, 181, 166, .25); }
-.hero-pre { margin-top: 22px; color: #C9CFDD; font-weight: 500; }
-.hero-title { font-family: var(--fa-display); font-weight: 900; font-size: clamp(40px, 6.4vw, 84px); line-height: 1.18; margin-top: 4px; text-wrap: balance; }
+.hero-in { max-width: 900px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+.hero-badge { display: inline-flex; flex-direction: column; gap: 2px; padding: 8px 18px; border: 1px solid var(--yellow); border-radius: 16px; color: var(--yellow); font-size: 12px; line-height: 1.5; }
+.hero-badge [lang="en"] { font-family: var(--en); font-weight: 500; letter-spacing: .12em; }
+.hero-title { font-family: var(--fa-display); font-weight: 900; font-size: clamp(40px, min(8.4vw, 12vh), 112px); line-height: 1.22; margin-top: 26px; text-wrap: balance; }
 .hero-title [lang="en"] { font-weight: 700; }
-.hero-sub { margin-top: 18px; max-width: 46ch; color: #D6DBE8; font-size: clamp(16px, 1.5vw, 19px); }
-.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.hero-chips li { padding: 6px 14px; border-radius: var(--r-pill); background: rgba(247, 250, 252, .06); border: 1px solid var(--navy-line); font-size: 14px; color: #DDE2EE; }
-.start-pill { display: inline-block; margin-top: 22px; padding: 8px 16px; border-radius: 14px; background: var(--yellow); color: var(--navy); font-weight: 700; font-size: 15px; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero-note { margin-top: 14px; font-size: 14px; color: #AEB6D2; }
-.hero-mascot { align-self: end; max-width: 420px; justify-self: center; width: 100%; }
+.hero-title .hl { color: var(--yellow); }
+.hero-sub { margin-top: 22px; max-width: 46ch; color: #D6DBE8; font-size: clamp(16px, 1.5vw, 19px); text-wrap: pretty; }
+.hero-meta { margin-top: 18px; max-width: 60ch; color: #AEB6D2; font-size: 14px; line-height: 1.9; }
+.hero-meta [lang="en"] { white-space: nowrap; }
+.hero-cta { margin-top: 28px; }
+.hero-note { margin-top: 14px; font-size: 13px; color: #8D96B8; }
 
 /* ---------- ۲. نامه + ۳. آمار ---------- */
 .letter-wrap { position: relative; z-index: 2; max-width: 900px; margin: -96px auto 0; padding-inline: 24px; }
-.letter { padding: clamp(28px, 4vw, 48px); }
+.letter { position: relative; padding: clamp(28px, 4vw, 48px); }
+.letter-mascot { position: absolute; inset-inline-end: clamp(12px, 3vw, 36px); top: -118px; width: 150px; }
+.letter-mascot.missing .mascot-ph { min-height: 130px; }
 .letter-title { font-family: var(--fa-display); font-weight: 900; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; margin-bottom: 14px; text-wrap: balance; }
 .letter p + p { margin-top: 14px; }
 .letter p { color: var(--ink-2); }
@@ -309,8 +310,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 /* ---------- موبایل ---------- */
 @media (max-width: 960px) {
   .hero-in, .after, .projects, .final-in, .about, .price-grid, .time-card { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding: 104px 20px 130px; }
-  .hero-mascot { max-width: 240px; order: 2; justify-self: center; }
+  .hero { padding: 104px 20px 140px; }
+  .letter-mascot { width: 104px; top: -92px; }
   .final-mascot { order: -1; max-width: 240px; }
   .proj-mascot, .after-mascot, .time-mascot { max-width: 200px; }
   .overview, .checks, .fit-grid, .why-grid, .time-grid { grid-template-columns: minmax(0, 1fr); }

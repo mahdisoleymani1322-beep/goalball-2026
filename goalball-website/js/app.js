@@ -157,23 +157,19 @@
   }
 
   /* ---------- ورود هیرو: یک سکانس هماهنگ ---------- */
-  var heroBits = ['.hero .chip', '.hero-pre', '.hero-title', '.hero-sub', '.hero-chips li', '.start-pill', '.hero-ctas', '.hero-note']
-    .filter(function (s) { return $(s); });
+  var heroBits = ['.hero-badge', '.hero-title', '.hero-sub', '.hero-meta', '.hero-cta', '.hero-note'].filter(function (s) { return $(s); });
   gsap.set(heroBits, { y: 18, opacity: 0 });
-  gsap.set('.hero-mascot', { y: 40, opacity: 0, scale: .92, transformOrigin: '50% 100%' });
   gsap.timeline({ defaults: { ease: 'power3.out', duration: .6 }, delay: .1 })
-    .to('.hero .chip', { y: 0, opacity: 1, duration: .45 })
-    .to('.hero-pre', { y: 0, opacity: 1, duration: .45 }, '-=.3')
-    .to('.hero-title', { y: 0, opacity: 1, duration: .7 }, '-=.25')
-    .to('.hero-mascot', { y: 0, opacity: 1, scale: 1, duration: .9, ease: 'back.out(1.6)' }, '-=.55')
-    .to('.hero-sub', { y: 0, opacity: 1 }, '-=.7')
-    .to('.hero-chips li', { y: 0, opacity: 1, stagger: .06, duration: .45 }, '-=.4')
-    .to(['.start-pill', '.hero-ctas', '.hero-note'], { y: 0, opacity: 1, stagger: .08, duration: .5 }, '-=.3');
+    .to('.hero-badge', { y: 0, opacity: 1, duration: .45 })
+    .to('.hero-title', { y: 0, opacity: 1, duration: .75 }, '-=.2')
+    .to(['.hero-sub', '.hero-meta'], { y: 0, opacity: 1, stagger: .1 }, '-=.4')
+    .to(['.hero-cta', '.hero-note'], { y: 0, opacity: 1, stagger: .08, duration: .5 }, '-=.3');
 
-  /* ماسکات هیرو کمی آرام‌تر از متن بالا می‌رود (عمق) */
-  gsap.to('.hero-mascot img, .hero-mascot .mascot-ph', {
-    yPercent: -8, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  /* ماسکات نامه: از پشت کارت سرک می‌کشد */
+  var lm = $('.letter-mascot');
+  if (lm) gsap.from(lm, {
+    y: 70, rotation: -6, duration: .9, ease: 'back.out(1.8)', transformOrigin: '50% 100%',
+    scrollTrigger: { trigger: '.letter', start: 'top 85%', once: true }
   });
 
   /* ---------- اعداد: شمارش یک‌بار ---------- */
@@ -190,7 +186,7 @@
 
   /* ---------- ماسکات‌ها: «پاپ» یک‌بار، مثل اسباب‌بازی که روی میز گذاشته می‌شود ---------- */
   $$('.mascot').forEach(function (m) {
-    if (m.classList.contains('hero-mascot')) return;
+    if (m.classList.contains('letter-mascot')) return;
     gsap.from(m, {
       scale: .86, y: 24, rotation: m.closest('.flip') ? 3 : -3, opacity: 0,
       duration: .8, ease: 'back.out(1.7)', transformOrigin: '50% 100%',
