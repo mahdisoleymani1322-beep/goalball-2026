@@ -200,8 +200,7 @@
     gsap.set(img, { z: 50, transformOrigin: '50% 100%' });
 
     gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 85%', once: true } })
-      .from(m, { scale: .95, opacity: 0, duration: .45, ease: 'power2.out' })
-      .from(img, { yPercent: 22, scale: .9, opacity: 0, duration: .75, ease: 'back.out(1.5)' }, '-=.25');
+      .from(img, { y: 40, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.6)' });
 
     gsap.to(img, {
       yPercent: -7, ease: 'none',
@@ -215,7 +214,7 @@
     m.addEventListener('pointermove', function (e) {
       var r = m.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      ry(px * 14); rx(-py * 10); ix(px * 10);
+      ry(px * 10); rx(-py * 6); ix(px * 8);
     });
     m.addEventListener('pointerleave', function () { rx(0); ry(0); ix(0); });
   });

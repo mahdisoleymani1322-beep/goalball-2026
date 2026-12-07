@@ -102,52 +102,25 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .main-nav a:not(.pill):hover { color: var(--white); background: rgba(247, 250, 252, .08); }
 .nav-toggle { display: none; color: var(--white); }
 
-/* ---------- ماسکات: «از قاب بیرون زده» (D35) ----------
-   قاب = دیوار یک استودیوی کوچک با نور از بالا و کف؛ پاها داخل قاب، سر از لبهٔ بالایی بیرون.
-   عمق با سه لایه: قاب (عقب)، سایهٔ کف، کاراکتر با translateZ؛ کج‌شدن با موس در JS. */
-.mascot {
-  --frame-top: 24%;
-  position: relative; margin: 0; aspect-ratio: 1 / 1.04;
-  display: grid; place-items: end center;
-  isolation: isolate; transform-style: preserve-3d;
-}
-.mascot::before {
-  content: ""; position: absolute; inset: var(--frame-top) 0 0; z-index: -2;
-  border-radius: 28px;
-  background:
-    radial-gradient(70% 55% at 50% 0%, rgba(19, 181, 166, .32), transparent 70%),
-    radial-gradient(120% 80% at 50% 110%, #22306A 0%, transparent 60%),
-    radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    linear-gradient(180deg, #121A3D, #0B1026);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .10),
-    inset 0 -30px 50px -20px rgba(0, 0, 0, .55),
-    0 2px 0 rgba(255, 255, 255, .6),
-    0 40px 60px -28px rgba(11, 16, 38, .55),
-    0 14px 24px -14px rgba(11, 16, 38, .35);
-}
+/* ---------- ماسکات: آزاد روی صفحه، بدون قاب (D35، اصلاح مهدی) ----------
+   فقط سایهٔ تماس با زمین زیر پا و سایهٔ نرم خود کاراکتر؛ عمق با حرکت در JS. */
+.mascot { position: relative; margin: 0; transform-style: preserve-3d; }
 .mascot::after {
-  content: ""; position: absolute; z-index: -1; left: 50%; bottom: 5%;
-  width: 62%; height: 9%; translate: -50% 0;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, .25) 55%, transparent);
-  filter: blur(2px);
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: -2%;
+  width: 58%; height: 7%; translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(11, 16, 38, .35), rgba(11, 16, 38, .14) 60%, transparent);
+  filter: blur(3px);
 }
+.band-navy .mascot::after, .card-navy .mascot::after { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, .25) 60%, transparent); }
 .mascot img {
-  position: relative; width: 94%; height: 94%; margin-bottom: 4%;
-  object-fit: contain; object-position: 50% 100%;
-  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .32)) drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+  position: relative; display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 26px 22px rgba(11, 16, 38, .22)) drop-shadow(0 6px 8px rgba(11, 16, 38, .16));
   will-change: transform;
 }
-.band-navy .mascot::before, .card-navy .mascot::before {
-  background:
-    radial-gradient(70% 55% at 50% 0%, rgba(19, 181, 166, .38), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1.4px) 0 0 / 14px 14px,
-    linear-gradient(180deg, #24306A, #151B3A);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -30px 50px -20px rgba(0, 0, 0, .5), 0 40px 60px -28px rgba(0, 0, 0, .6);
-}
+.band-navy .mascot img, .card-navy .mascot img { filter: drop-shadow(0 26px 24px rgba(0, 0, 0, .45)) drop-shadow(0 0 40px rgba(19, 181, 166, .18)); }
 .mascot-ph { display: none; }
 .mascot.missing img { display: none; }
-.mascot.missing .mascot-ph { display: grid; place-items: center; width: 100%; height: 76%; color: #8D96B8; font-size: 13px; }
+.mascot.missing .mascot-ph { display: grid; place-items: center; aspect-ratio: 1; width: 100%; color: #8D96B8; font-size: 13px; border: 2px dashed #B7C0D6; border-radius: 24px; }
 
 /* عکس خود محمدمهدی */
 .me-photo { position: relative; margin: 0; overflow: hidden; display: grid; place-items: center; }
@@ -238,7 +211,7 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .ch-date { font-size: 14px; color: var(--mute); }
 .ch-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin-top: 18px; }
 .chapter.flip .ch-mascot { order: 2; }
-.ch-mascot { max-width: 420px; width: 100%; justify-self: center; }
+.ch-mascot { max-width: 400px; width: 100%; justify-self: center; margin-top: 28px; }
 .bullets { display: grid; gap: 10px; }
 .bullets li { position: relative; padding: 12px 16px; padding-inline-start: 40px; background: var(--card); border-radius: 16px; box-shadow: var(--clay); font-size: 16px; line-height: 1.75; color: var(--ink-2); }
 .bullets li::before { content: ""; position: absolute; inset-inline-start: 16px; top: 22px; width: 10px; height: 10px; border-radius: 3px; rotate: 45deg; background: var(--yellow); box-shadow: 0 0 0 2px var(--navy); }
