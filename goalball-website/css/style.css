@@ -454,6 +454,17 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .pill:hover .arr, .pill:focus-visible .arr { translate: -4px 0; }
 .pill-blue:hover { box-shadow: 0 16px 28px -12px rgba(0, 102, 255, .85), inset 0 -3px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .25); }
 .bullets li, .price-opt, .bonus li, .fit-grid > div, .faq-list details, .stat, .proj-list li, .after-list li, .get, .guarantee { transition: translate .35s var(--ease-out), box-shadow .35s var(--ease-out), background-color .3s ease-out, border-color .3s ease-out; }
+/* D39: mobile chapter fold */
+.chapter.ch-fold { margin-top: 14px; background: var(--white, #fff); border-radius: 18px; box-shadow: var(--clay); padding: 16px 16px 14px; }
+.chapter.ch-fold .week-mark { margin: 0 0 10px; }
+.chapter.ch-fold .ch-head { cursor: pointer; position: relative; padding-inline-end: 34px; -webkit-tap-highlight-color: transparent; }
+.chapter.ch-fold .ch-head::after { content: ""; position: absolute; inset-inline-end: 4px; top: 50%; width: 10px; height: 10px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: translateY(-70%) rotate(45deg); transition: transform .35s var(--ease-out, ease-out); }
+.chapter.ch-fold.is-open .ch-head::after { transform: translateY(-30%) rotate(-135deg); }
+.chapter.ch-fold .ch-head:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 10px; }
+.chapter.ch-fold .ch-body { overflow: hidden; }
+.chapter.ch-fold .ch-title { font-size: 20px; }
+.chapter.ch-fold .out-bar { margin-top: 12px; }
+
 @media (hover: hover) and (pointer: fine) {
   .work-play:hover .work-loop { transform: scale(1.03); }
   .work-play:hover .work-ico { transform: scale(1.08); }
