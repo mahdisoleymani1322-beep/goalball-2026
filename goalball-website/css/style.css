@@ -240,10 +240,29 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .proj-list span:not(.num) { font-size: 16px; color: #C9CFDD; line-height: 1.75; }
 
 /* ---------- ۸. نمونه‌کار ---------- */
-.work-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.work-cell { border-radius: 18px; overflow: hidden; box-shadow: var(--clay); aspect-ratio: 9 / 16; background: var(--navy); }
-.work-cell img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s ease-out; }
-.work-cell:hover img { scale: 1.04; }
+.sec-head-c .sec-sub { margin-inline: auto; }
+.work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.work-cell { border-radius: 18px; overflow: hidden; box-shadow: var(--clay); background: var(--navy); position: relative; }
+.work-v { aspect-ratio: 9 / 16; }
+.work-h { aspect-ratio: 16 / 9; grid-column: span 2; }
+.work-play { all: unset; display: block; position: absolute; inset: 0; cursor: pointer; }
+.work-play:focus-visible { outline: 3px solid var(--yellow, #FFD400); outline-offset: -3px; border-radius: 18px; }
+.work-loop { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out, ease-out); }
+.work-cap { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; display: flex; flex-direction: column; gap: 2px; color: #fff;
+  background: linear-gradient(to top, rgba(11,16,38,.82), rgba(11,16,38,0)); font-size: 14px; line-height: 1.5; pointer-events: none; }
+.work-cap b { font-size: 16px; font-weight: 700; }
+.work-cap.top { inset: 0 0 auto 0; padding: 14px 16px 40px; background: linear-gradient(to bottom, rgba(11,16,38,.82), rgba(11,16,38,0)); }
+.work-cap.top + .work-ico { inset-inline-start: auto; inset-inline-end: 12px; }
+.work-cap > span { opacity: .82; }
+.work-ico { position: absolute; top: 12px; inset-inline-start: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.9);
+  box-shadow: 0 4px 14px rgba(11,16,38,.25); transition: transform .3s var(--ease-out, ease-out); }
+.work-ico::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--navy); }
+.work-modal { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+.work-modal::backdrop { background: rgba(11,16,38,.86); }
+.work-modal[open] { animation: wm-in .35s var(--ease-out, ease-out); }
+@keyframes wm-in { from { opacity: 0; transform: scale(.97); } }
+.work-modal video { display: block; max-width: min(92vw, 1100px); max-height: 86vh; border-radius: 14px; background: #000; }
+.work-close { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; box-shadow: 0 4px 14px rgba(11,16,38,.3); width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: var(--navy); font-size: 26px; line-height: 1; cursor: pointer; }
 
 /* ---------- ۹. داری: فهرست مجله‌ای، بدون کارت ---------- */
 .have { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -391,8 +410,10 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
   .chapter.flip .ch-mascot { order: 0; }
   .ch-mascot { max-width: 260px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-grid { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-  .work-cell { scroll-snap-align: start; }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .work-h { grid-column: span 2; }
+  .work-cap { padding: 32px 12px 10px; font-size: 13px; }
+  .work-cap b { font-size: 14px; }
   .about-photo { max-width: 300px; }
 }
 @media (max-width: 860px) {
@@ -434,6 +455,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .pill-blue:hover { box-shadow: 0 16px 28px -12px rgba(0, 102, 255, .85), inset 0 -3px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .25); }
 .bullets li, .price-opt, .bonus li, .fit-grid > div, .faq-list details, .stat, .proj-list li, .after-list li, .get, .guarantee { transition: translate .35s var(--ease-out), box-shadow .35s var(--ease-out), background-color .3s ease-out, border-color .3s ease-out; }
 @media (hover: hover) and (pointer: fine) {
+  .work-play:hover .work-loop { transform: scale(1.03); }
+  .work-play:hover .work-ico { transform: scale(1.08); }
   .bullets li:hover, .stat:hover, .fit-grid > div:hover, .faq-list details:hover { translate: 0 -3px; box-shadow: var(--clay-hover); }
   .price-opt:hover { background: #E6EBF4; }
   .bonus li:hover { border-color: #C9D3E6; translate: -3px 0; }
