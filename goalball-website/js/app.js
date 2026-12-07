@@ -45,6 +45,14 @@
     var ft = $('.site-footer'); if (ft) { ft.id = ft.id || 'foot'; io.observe(ft); }
   }
 
+  /* ---------- کپی ایمیل پرداخت ---------- */
+  $$('.copy[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy, done = function () { b.textContent = 'کپی شد ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'کپی'; b.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    });
+  });
+
   /* ---------- منوی موبایل ---------- */
   var header = $('.site-header');
   var navToggle = $('.nav-toggle');
@@ -78,6 +86,7 @@
       if (Math.abs(d) < 6) return;
       var hide = d > 0 && y > 160 && !(nav && nav.classList.contains('open')) && !header.contains(document.activeElement);
       header.classList.toggle('hide', hide);
+      header.classList.toggle('scrolled', y > 40);
       lastY = y;
     }, { passive: true });
   }
@@ -189,6 +198,34 @@
     .to('.hero-title', { y: 0, opacity: 1, duration: .75 }, '-=.2')
     .to(['.hero-sub', '.hero-meta'], { y: 0, opacity: 1, stagger: .1 }, '-=.4')
     .to(['.hero-cta', '.hero-note'], { y: 0, opacity: 1, stagger: .08, duration: .5 }, '-=.3');
+
+  /* ---------- نوار پیشرفت خواندن (حرکت کنترل‌شده با اسکرول) ---------- */
+  var sp = $('.scroll-progress');
+  if (sp) gsap.to(sp, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  /* هیرو موقع رفتن کمی عقب می‌کشد؛ آرام، بدون محو کامل */
+  gsap.to('.hero-in', { yPercent: -10, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .4 } });
+
+  /* منو: بخش فعلی روشن می‌شود */
+  $$('.main-nav a:not(.pill)[data-target]').forEach(function (a) {
+    var sec = document.getElementById(a.dataset.target);
+    if (!sec) return;
+    ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: function (self) { a.classList.toggle('is-active', self.isActive); } });
+  });
+
+  /* ظاهر شدن آرام متن‌ها و کارت‌ها: محتوا بدون JS هم دیده می‌شود؛ این فقط لایهٔ ورود است */
+  var revealSel = '.sec-title, .sec-sub, .letter-title, .letter p, .ch-head, .bullets li, .have-list li, .why-list li, .time-grid li, .fit-grid > div, .bonus li, .faq-list details, .stat, .proj-list li, .after-list li, .guarantee, .get, .work-cell, .final-copy > *';
+  var revealEls = $$(revealSel).filter(function (el) { return !el.closest('.hero'); });
+  gsap.set(revealEls, { opacity: 0, y: 18 });
+  ScrollTrigger.batch(revealEls, {
+    start: 'top 90%', once: true,
+    onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06, overwrite: true }); }
+  });
+
+  /* FAQ: جواب آرام ظاهر می‌شود */
+  $$('.faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) gsap.from($('p', d), { opacity: 0, y: -6, duration: .4, ease: 'expo.out' }); });
+  });
 
   /* ---------- اعداد: شمارش یک‌بار ---------- */
   $$('.count').forEach(function (el) {
