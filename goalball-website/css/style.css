@@ -269,6 +269,10 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .po-now[lang="en"] { font-family: var(--en); font-weight: 700; }
 .po-sub { font-size: 14px; color: var(--ink-2); line-height: 1.8; margin-top: 6px; }
 .pay { width: 100%; margin-top: 18px; }
+.pay-mail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 6px 6px 6px 12px; padding-inline-start: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.pay-mail b { font-family: var(--en); font-weight: 500; font-size: 13px; white-space: nowrap; }
+.copy { flex: none; min-height: 36px; min-width: 52px; padding: 4px 12px; border: 0; border-radius: 10px; background: var(--navy); color: var(--yellow); font-family: var(--fa); font-weight: 700; font-size: 13px; cursor: pointer; transition: scale .15s ease-out; }
+.copy:active { scale: .96; }
 .po-note { margin-top: 12px; font-size: 14px; color: var(--mute); }
 .deadline { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: #FFF8D6; border: 1px solid #F2DE7A; color: var(--ink-2); font-size: 14px; }
 .deadline b { color: var(--ink); }

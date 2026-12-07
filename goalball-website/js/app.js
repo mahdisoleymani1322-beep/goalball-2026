@@ -45,6 +45,14 @@
     var ft = $('.site-footer'); if (ft) { ft.id = ft.id || 'foot'; io.observe(ft); }
   }
 
+  /* ---------- کپی ایمیل پرداخت ---------- */
+  $$('.copy[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copy, done = function () { b.textContent = 'کپی شد'; setTimeout(function () { b.textContent = 'کپی'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    });
+  });
+
   /* ---------- منوی موبایل ---------- */
   var header = $('.site-header');
   var navToggle = $('.nav-toggle');
