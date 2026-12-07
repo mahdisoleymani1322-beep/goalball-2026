@@ -165,13 +165,6 @@
     .to(['.hero-sub', '.hero-meta'], { y: 0, opacity: 1, stagger: .1 }, '-=.4')
     .to(['.hero-cta', '.hero-note'], { y: 0, opacity: 1, stagger: .08, duration: .5 }, '-=.3');
 
-  /* ماسکات نامه: از پشت کارت سرک می‌کشد */
-  var lm = $('.letter-mascot');
-  if (lm) gsap.from(lm, {
-    y: 70, rotation: -6, duration: .9, ease: 'back.out(1.8)', transformOrigin: '50% 100%',
-    scrollTrigger: { trigger: '.letter', start: 'top 85%', once: true }
-  });
-
   /* ---------- اعداد: شمارش یک‌بار ---------- */
   $$('.count').forEach(function (el) {
     var to = parseFloat(el.dataset.to), dec = String(el.dataset.to).indexOf('.') > -1 ? 1 : 0, o = { v: 0 };
@@ -184,14 +177,36 @@
     });
   });
 
-  /* ---------- ماسکات‌ها: «پاپ» یک‌بار، مثل اسباب‌بازی که روی میز گذاشته می‌شود ---------- */
+  /* ---------- ماسکات‌ها: از قاب بیرون می‌آیند (D35) ----------
+     قاب کمی بزرگ می‌شود و کاراکتر از داخل آن بالا می‌آید؛ یک بار.
+     بعد با اسکرول کاراکتر کمی جلوتر از قاب حرکت می‌کند (عمق)،
+     و در دسکتاپ با موس کج می‌شود (فنری، نه لحظه‌ای). */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   $$('.mascot').forEach(function (m) {
-    if (m.classList.contains('letter-mascot')) return;
-    gsap.from(m, {
-      scale: .86, y: 24, rotation: m.closest('.flip') ? 3 : -3, opacity: 0,
-      duration: .8, ease: 'back.out(1.7)', transformOrigin: '50% 100%',
-      scrollTrigger: { trigger: m, start: 'top 88%', once: true }
+    var img = $('img', m);
+    if (!img || m.classList.contains('missing')) return;
+    gsap.set(m, { transformPerspective: 900 });
+    gsap.set(img, { z: 50, transformOrigin: '50% 100%' });
+
+    gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 85%', once: true } })
+      .from(m, { scale: .95, opacity: 0, duration: .45, ease: 'power2.out' })
+      .from(img, { yPercent: 22, scale: .9, opacity: 0, duration: .75, ease: 'back.out(1.5)' }, '-=.25');
+
+    gsap.to(img, {
+      yPercent: -7, ease: 'none',
+      scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: .5 }
     });
+
+    if (!finePointer) return;
+    var rx = gsap.quickTo(m, 'rotationX', { duration: .6, ease: 'power3.out' });
+    var ry = gsap.quickTo(m, 'rotationY', { duration: .6, ease: 'power3.out' });
+    var ix = gsap.quickTo(img, 'x', { duration: .6, ease: 'power3.out' });
+    m.addEventListener('pointermove', function (e) {
+      var r = m.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      ry(px * 14); rx(-py * 10); ix(px * 10);
+    });
+    m.addEventListener('pointerleave', function () { rx(0); ry(0); ix(0); });
   });
 
   /* ---------- فصل‌های سرفصل: نوار «خروجی» باز می‌شود ---------- */
