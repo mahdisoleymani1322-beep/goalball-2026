@@ -20,6 +20,17 @@
 
   var lenis = null;
 
+  /* ---------- مهلت تخفیف وبینار: بعد از مهلت، قیمت کامل خودکار (واقعی، نه شمارش معکوس) ---------- */
+  var dl = $('.deadline');
+  if (dl && Date.now() > Date.parse(dl.dataset.until)) {
+    $$('.price-opt[data-full]').forEach(function (o) {
+      var old = $('.po-old', o), now = $('.po-now', o);
+      if (old) old.remove();
+      if (now) now.textContent = o.dataset.full;
+    });
+    dl.remove();
+  }
+
   /* ---------- منوی موبایل ---------- */
   var header = $('.site-header');
   var navToggle = $('.nav-toggle');

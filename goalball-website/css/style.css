@@ -290,6 +290,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .po-sub { font-size: 14px; color: var(--ink-2); line-height: 1.8; margin-top: 6px; }
 .pay { width: 100%; margin-top: 18px; }
 .po-note { margin-top: 12px; font-size: 14px; color: var(--mute); }
+.deadline { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: #FFF8D6; border: 1px solid #F2DE7A; color: var(--ink-2); font-size: 14px; }
+.deadline b { color: var(--ink); }
 .seats { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
 .seats::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(19, 181, 166, .2); flex: none; }
 .bonus-h { margin-top: 22px; }
