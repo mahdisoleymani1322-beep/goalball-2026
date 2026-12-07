@@ -22,12 +22,8 @@
   <link rel="preload" as="image" href="frames/frame_0001.webp" media="(min-width: 901px)">
   <link rel="preload" as="image" href="frames-sm/frame_0001.webp" media="(max-width: 900px)">
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Vazirmatn-var.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=29">
   <noscript><style>.video-stage{display:none!important}</style></noscript>
 </head>
 <body>
@@ -79,7 +75,7 @@
 
     <!-- ۴. شوریل اسکرولی -->
     <section class="reel-head wrap" aria-labelledby="reel-t">
-      <p class="kicker">کار واقعی، نه ادعا</p>
+      
       <h2 class="sec-title" id="reel-t">قبل از سرفصل‌ها، ببین با همین روش چی ساخته می‌شه</h2>
       <p class="sec-sub">آروم اسکرول کن؛ ویدیو با اسکرول تو جلو می‌ره.</p>
     </section>
@@ -93,7 +89,6 @@
     <!-- ۵. سرفصل‌ها -->
     <section class="wrap syllabus" id="syllabus" aria-labelledby="syl-t">
       <div class="sec-intro">
-        <figure class="mascot intro-mascot" data-name="hero-wave"><img src="assets/mascot/hero-wave.webp" alt="ماسکات محمدمهدی در حال دست تکان دادن" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')"><figcaption class="mascot-ph" aria-hidden="true">ماسکات: hero-wave</figcaption></figure>
         <div><p class="kicker">نقشهٔ راه ۴ هفته</p><h2 class="sec-title" id="syl-t">سرفصل‌ها</h2>
         <p class="sec-sub">هر جلسه با هم می‌سازیم. آخر هر هفته یه چیز واقعی دستته که قبلش نداشتی.</p></div>
       </div>
@@ -210,7 +205,7 @@
 
     <!-- ۸. نمونه‌کار خودم -->
     <section class="wrap" id="work" aria-labelledby="work-t">
-      <div class="sec-head-c"><p class="kicker">نمونه‌کار</p><h2 class="sec-title" id="work-t">این‌ها رو با همین خط تولید ساختم؛ آخر دوره نوبت توئه.</h2></div>
+      <div class="sec-head-c"><h2 class="sec-title" id="work-t">این‌ها رو با همین خط تولید ساختم؛ آخر دوره نوبت توئه.</h2></div>
       <ul class="work-grid">
         <li class="work-cell"><img src="assets/work/work-1.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: ریلز موشن آموزشی"></li>
         <li class="work-cell"><img src="assets/work/work-2.jpg" width="540" height="960" loading="lazy" decoding="async" alt="نمونه‌کار: فیلم کوتاه سینمایی"></li>
@@ -223,17 +218,16 @@
     <!-- ۹. آخر دوره این‌ها رو داری -->
     <section class="wrap have" id="have" aria-labelledby="have-t">
       <div class="have-head">
-        <figure class="mascot have-mascot" data-name="celebrate"><img src="assets/mascot/celebrate.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')"><figcaption class="mascot-ph" aria-hidden="true">ماسکات: celebrate</figcaption></figure>
-        <div><p class="kicker">چیزی که با خودت می‌بری</p><h2 class="sec-title" id="have-t">آخر دوره این‌ها رو داری</h2></div>
+        <div><h2 class="sec-title" id="have-t">آخر دوره این‌ها رو داری</h2></div>
       </div>
-      <ul class="checks">
-        <li class="clay">برند گاید و سیستم طراحی شخصی، آمادهٔ استفاده برای مدل</li>
-        <li class="clay">خط تولیدی که از یه موضوع، ویدیو تحویل می‌ده</li>
-        <li class="clay">پیج اینستاگرام زنده با ویدیوهای خودکار</li>
-        <li class="clay">یه سکانس سینمایی کامل، در سبک دلخواهت</li>
-        <li class="clay">تیزر کامل از ایدهٔ خودت</li>
-        <li class="clay">موشن‌گرافیک کامل با برند خودت</li>
-      </ul>
+      <ol class="have-list">
+        <li>برند گاید و سیستم طراحی شخصی، آمادهٔ استفاده برای مدل</li>
+        <li>خط تولیدی که از یه موضوع، ویدیو تحویل می‌ده</li>
+        <li>پیج اینستاگرام زنده با ویدیوهای خودکار</li>
+        <li>یه سکانس سینمایی کامل، در سبک دلخواهت</li>
+        <li>تیزر کامل از ایدهٔ خودت</li>
+        <li>موشن‌گرافیک کامل با برند خودت</li>
+      </ol>
     </section>
 
     <!-- ۱۰. قیمت و ثبت‌نام -->
@@ -292,9 +286,8 @@
     <!-- ۱۱. وقت -->
     <section class="wrap time" id="time" aria-labelledby="time-t">
       <div class="time-card clay">
-        <figure class="mascot time-mascot" data-name="time"><img src="assets/mascot/time.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')"><figcaption class="mascot-ph" aria-hidden="true">ماسکات: time</figcaption></figure>
         <div class="time-copy">
-          <p class="kicker">قبل از ثبت‌نام</p>
+          
           <h2 class="sec-title" id="time-t">چقدر وقت باید بذاری؟</h2>
           <ul class="time-grid">
             <li><b>۲ جلسه در هفته</b><span>یکشنبه و سه‌شنبه، ۱۹:۳۰ به وقت ایران، هر جلسه حدود ۲ تا ۲٫۵ ساعت</span></li>
@@ -308,8 +301,7 @@
     <!-- ۱۲. این دوره برای منه؟ -->
     <section class="wrap fit" id="fit" aria-labelledby="fit-t">
       <div class="fit-head">
-        <figure class="mascot fit-mascot" data-name="fit-think"><img src="assets/mascot/fit-think.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')"><figcaption class="mascot-ph" aria-hidden="true">ماسکات: fit-think</figcaption></figure>
-        <div><p class="kicker">صادقانه</p><h2 class="sec-title" id="fit-t">این دوره برای منه؟</h2>
+        <div><h2 class="sec-title" id="fit-t">این دوره برای منه؟</h2>
         <p class="sec-sub">برای توئه اگه با <span lang="en">Claude Code</span>، وایب‌کدینگ یا ساخت ایجنت آشنایی داری و حالا می‌خوای ویدیو و موشن حرفه‌ای بسازی؛ برای پیج خودت، برای مشتری، یا برای محصولت.</p></div>
       </div>
       <div class="fit-grid">
@@ -324,7 +316,7 @@
     <section class="wrap about" id="about" aria-labelledby="about-t">
       <figure class="about-photo clay me-photo"><img src="assets/mahdi.jpg" alt="محمدمهدی پورسلیمانی" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('missing')"><span class="me-ph" aria-hidden="true">عکس خودت</span></figure>
       <div class="about-copy">
-        <p class="kicker">کی قراره کنارت باشه؟</p>
+        
         <h2 class="sec-title" id="about-t">محمدمهدی پورسلیمانی</h2>
         <p>خودآموز شروع کردم: اول طراحی سایت، بعد سایت‌های کدنویسی‌شده، و حالا حدود دو ساله روی <span lang="en">AI</span> و نوشتن اسکیل کار می‌کنم. بیشترین وقتم صرف ساخت ویدیو با مدل‌های ویدیوساز می‌شه: اکسپلینر، تبلیغاتی، تیزر.</p>
         <p>هم‌بنیان‌گذار مهدیار هوش‌افزا هستم؛ شرکتی خانوادگی که پدرم بنیان گذاشت. ساکن ترکیه‌ام و با کسب‌وکارهای فارسی‌زبان از ایران تا انگلیس کار می‌کنم.</p>
@@ -333,17 +325,17 @@
 
     <!-- ۱۴. چرا فرق داره -->
     <section class="wrap why" id="why" aria-labelledby="why-t">
-      <div class="sec-head-c"><p class="kicker">چرا این دوره فرق داره</p><h2 class="sec-title" id="why-t">فقط پرامپت یاد نمی‌گیری؛ کارگردانی یاد می‌گیری</h2></div>
-      <ul class="why-grid">
-        <li class="clay"><h3>هر جلسه می‌سازی</h3><p>هیچ جلسه‌ای فقط تئوری نیست. هر جلسه یه خروجی واقعی داره که مال خودته.</p></li>
-        <li class="clay"><h3>کارگردانی، نه شانس</h3><p>زاویه، نور، حرکت دوربین و سبک رو خودت تصمیم می‌گیری؛ مدل فقط اجرا می‌کنه.</p></li>
-        <li class="clay"><h3>سیستمی که می‌مونه</h3><p>برند گاید، اسکیل‌ها و خط تولیدت بعد از دوره هم برات کار می‌کنن.</p></li>
-      </ul>
+      <div class="why-head"><h2 class="sec-title" id="why-t">فقط پرامپت یاد نمی‌گیری؛ کارگردانی یاد می‌گیری</h2></div>
+      <ol class="why-list">
+        <li><h3>هر جلسه می‌سازی</h3><p>هیچ جلسه‌ای فقط تئوری نیست. هر جلسه یه خروجی واقعی داره که مال خودته.</p></li>
+        <li><h3>کارگردانی، نه شانس</h3><p>زاویه، نور، حرکت دوربین و سبک رو خودت تصمیم می‌گیری؛ مدل فقط اجرا می‌کنه.</p></li>
+        <li><h3>سیستمی که می‌مونه</h3><p>برند گاید، اسکیل‌ها و خط تولیدت بعد از دوره هم برات کار می‌کنن.</p></li>
+      </ol>
     </section>
 
     <!-- ۱۵. سؤال‌ها -->
     <section class="wrap faq" id="faq" aria-labelledby="faq-t">
-      <div class="sec-head-c"><p class="kicker">قبل از ثبت‌نام</p><h2 class="sec-title" id="faq-t">سؤال‌های متداول</h2></div>
+      <div class="sec-head-c"><h2 class="sec-title" id="faq-t">سؤال‌های متداول</h2></div>
       <div class="faq-list">
         <details class="clay"><summary>اگه جلسه‌ای رو از دست بدم چی؟</summary><p>همهٔ جلسه‌ها ضبط می‌شن و هر وقت خواستی می‌تونی مرورشون کنی.</p></details>
         <details class="clay"><summary>باید برنامه‌نویس باشم؟</summary><p>نه. آشنایی با <span lang="en">Claude Code</span> و وایب‌کدینگ کافیه؛ بقیه رو قدم به قدم با هم می‌سازیم.</p></details>
@@ -378,15 +370,20 @@
     </section>
   </main>
 
+  <div class="m-cta" id="m-cta">
+    <p class="m-cta-note"><b>شروع ۲۴ آذر</b><span>ظرفیت محدود</span></p>
+    <a class="pill pill-blue" href="#price" data-target="price" tabindex="-1">ثبت‌نام</a>
+  </div>
+
   <footer class="site-footer">
     <p class="footer-word" lang="en" translate="no">MAHDI BUILDS</p>
     <p class="footer-sign">از ایده تا فایل نهایی، با فکر کارگردانی.</p>
     <p class="footer-legal">© ۱۴۰۵ محمدمهدی پورسلیمانی</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="js/app.js?v=29"></script>
 </body>
 </html>

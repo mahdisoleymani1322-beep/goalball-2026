@@ -31,6 +31,20 @@
     dl.remove();
   }
 
+  /* ---------- دکمهٔ ثبت‌نام چسبان موبایل: بعد از هیرو پیدا، کنار قیمت و پایان پنهان ---------- */
+  var mcta = $('#m-cta');
+  if (mcta && 'IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var show = !seen.hero && !seen.price && !seen.contact && !seen.foot && seen.hero !== undefined;
+      mcta.classList.toggle('show', show);
+      var a = $('a', mcta); if (a) a.tabIndex = show ? 0 : -1;
+    }, { threshold: 0 });
+    ['hero', 'price', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    var ft = $('.site-footer'); if (ft) { ft.id = ft.id || 'foot'; io.observe(ft); }
+  }
+
   /* ---------- منوی موبایل ---------- */
   var header = $('.site-header');
   var navToggle = $('.nav-toggle');
@@ -189,7 +203,7 @@
   });
 
   /* ---------- ماسکات‌ها: از قاب بیرون می‌آیند (D35) ----------
-     قاب کمی بزرگ می‌شود و کاراکتر از داخل آن بالا می‌آید؛ یک بار.
+     کاراکتر یک بار وارد می‌شود.
      بعد با اسکرول کاراکتر کمی جلوتر از قاب حرکت می‌کند (عمق)،
      و در دسکتاپ با موس کج می‌شود (فنری، نه لحظه‌ای). */
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -199,8 +213,11 @@
     gsap.set(m, { transformPerspective: 900 });
     gsap.set(img, { z: 50, transformOrigin: '50% 100%' });
 
-    gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 85%', once: true } })
-      .from(img, { y: 40, scale: .92, opacity: 0, duration: .8, ease: 'back.out(1.6)' });
+    /* ورود متناسب با جا: ماسکات فصل‌ها از سمت خودشان، بقیه از پایین. بدون فنر (impeccable). */
+    var ch = m.closest('.chapter');
+    var from = ch ? { x: (ch.classList.contains('flip') ? -1 : 1) * 48, opacity: 0 } : { y: 40, scale: .96, opacity: 0 };
+    from.duration = .9; from.ease = 'expo.out';
+    gsap.timeline({ scrollTrigger: { trigger: m, start: 'top 85%', once: true } }).from(img, from);
 
     gsap.to(img, {
       yPercent: -7, ease: 'none',
@@ -262,7 +279,7 @@
   /* ---------- کارت قیمت: مهر تخفیف کمی دیرتر «می‌خورد» ---------- */
   $$('.price-opt .off').forEach(function (o, k) {
     gsap.from(o, {
-      scale: 1.6, rotation: -12, opacity: 0, duration: .5, delay: .25 + k * .12, ease: 'back.out(2.2)',
+      scale: 1.3, rotation: -8, opacity: 0, duration: .5, delay: .25 + k * .12, ease: 'expo.out',
       scrollTrigger: { trigger: '.price-card', start: 'top 80%', once: true }
     });
   });
