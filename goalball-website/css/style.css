@@ -192,7 +192,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .video-progress i { display: block; height: 100%; width: 0; background: var(--yellow); }
 
 /* ---------- ۵. سرفصل‌ها ---------- */
-.sec-intro { margin-bottom: 28px; }
+.sec-intro { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 28px; }
+.intro-mascot { width: 230px; flex: none; }
 .overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; counter-reset: none; }
 .ov-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; background: var(--card); border-radius: 16px; box-shadow: var(--clay); transition: translate .2s ease-out; }
 .ov-row:hover { translate: 0 -2px; }
@@ -247,6 +248,7 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 /* ---------- ۹. داری: فهرست مجله‌ای، بدون کارت ---------- */
 .have { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .have-head { position: sticky; top: 110px; }
+.have-mascot { width: min(300px, 100%); margin-top: 28px; }
 .have-list { counter-reset: h; border-top: 2px solid var(--ink); }
 .have-list li { counter-increment: h; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 19px; font-weight: 500; line-height: 1.6; }
 .have-list li::before { content: counter(h, persian); font-family: var(--fa-display); font-weight: 900; font-size: 24px; color: var(--blue-hover); }
@@ -294,7 +296,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .tick li.tbd::before { display: none; }
 
 /* ---------- ۱۱. وقت ---------- */
-.time-card { padding: clamp(24px, 4vw, 48px); background: linear-gradient(180deg, #FFF8D6, #FFFFFF 70%); }
+.time-card { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, 1.6fr); gap: 28px; align-items: center; padding: clamp(24px, 4vw, 48px); background: linear-gradient(180deg, #FFF8D6, #FFFFFF 70%); }
+.time-mascot { max-width: 240px; width: 100%; justify-self: center; }
 .time-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; }
 .time-grid li { padding: 4px 24px; border-inline-start: 1px solid #E9DA8C; }
 .time-grid li:first-child { padding-inline-start: 0; border-inline-start: 0; }
@@ -302,7 +305,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .time-grid span { font-size: 14px; color: var(--ink-2); line-height: 1.75; }
 
 /* ---------- ۱۲. این دوره برای منه؟ ---------- */
-.fit-head { margin-bottom: 24px; }
+.fit-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 24px; }
+.fit-mascot { width: 220px; flex: none; }
 .fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .fit-grid > div { padding: 22px; }
 .fit-grid .wide { grid-column: 1 / -1; }
@@ -372,7 +376,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
   .hero-in, .after, .projects, .final-in, .about, .price-grid, .time-card { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 104px 20px 140px; }
     .final-mascot { order: -1; max-width: 240px; }
-  .proj-mascot, .after-mascot { max-width: 200px; }
+  .proj-mascot, .after-mascot, .time-mascot { max-width: 200px; }
+  .have-mascot { width: 180px; margin-inline: auto; }
   .overview, .fit-grid, .time-grid, .have, .why-list li { grid-template-columns: minmax(0, 1fr); }
   .have-head { position: static; }
   .why-list li { gap: 6px; }
@@ -397,6 +402,8 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
   .g-seal { width: 52px; height: 52px; }
   body { font-size: 16px; }
   .have-list li { grid-template-columns: 40px minmax(0, 1fr); font-size: 17px; }
+  .sec-intro, .fit-head { grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
+  .intro-mascot, .fit-mascot { width: 140px; }
   .price-opts { grid-template-columns: minmax(0, 1fr); }
   .ov-row { grid-template-columns: 36px minmax(0, 1fr); }
   .ov-d { grid-column: 2; }
