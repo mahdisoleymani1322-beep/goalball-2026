@@ -265,7 +265,7 @@
       '.section-badge, .section-heading, .section-body, .section-note, .story-img, ' +
       '.cat-cell, .form-intro, .form-note, .field, .field-row, .form-submit, ' +
       '.contact-grid li, .footer-word, .footer-sign, .footer-legal, ' +
-      '.stat, .week, .work-cell, .acc-list .acc, .check-list, .price-tag, .price-note'
+      '.stat, .week, .work-cell, .acc-list .acc, .check-list, .price-tag, .price-opt, .price-note'
     );
     var vars;
     switch (sec.dataset.animation) {
