@@ -395,5 +395,72 @@
     });
   })();
 
+
+  // Mobile: each syllabus chapter folds to its title + output bar; tap the title to open
+  (function () {
+    var mq = window.matchMedia('(max-width: 860px)');
+    var chapters = $$('.chapter');
+    if (!chapters.length) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setOpen(ch, open, animate) {
+      var body = ch.querySelector('.ch-body');
+      var head = ch.querySelector('.ch-head');
+      if (!body || !head) return;
+      ch.classList.toggle('is-open', open);
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!animate || still || !window.gsap) {
+        body.style.height = open ? '' : '0px';
+        body.style.opacity = open ? '' : '0';
+        ScrollTrigger.refresh();
+        return;
+      }
+      if (open) {
+        gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.5, ease: 'expo.out', clearProps: 'height,opacity', onComplete: function () { ScrollTrigger.refresh(); } });
+      } else {
+        gsap.to(body, { height: 0, opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: function () { ScrollTrigger.refresh(); } });
+      }
+    }
+    function setup() {
+      var on = mq.matches;
+      chapters.forEach(function (ch, i) {
+        var head = ch.querySelector('.ch-head');
+        var body = ch.querySelector('.ch-body');
+        if (!head || !body) return;
+        if (!body.id) body.id = ch.id + '-body';
+        if (on) {
+          ch.classList.add('ch-fold');
+          head.setAttribute('role', 'button');
+          head.setAttribute('tabindex', '0');
+          head.setAttribute('aria-controls', body.id);
+          setOpen(ch, i === 0, false);
+        } else {
+          ch.classList.remove('ch-fold', 'is-open');
+          head.removeAttribute('role'); head.removeAttribute('tabindex');
+          head.removeAttribute('aria-controls'); head.removeAttribute('aria-expanded');
+          body.style.height = ''; body.style.opacity = '';
+        }
+      });
+      ScrollTrigger.refresh();
+    }
+    chapters.forEach(function (ch) {
+      var head = ch.querySelector('.ch-head');
+      if (!head) return;
+      function toggle() { if (ch.classList.contains('ch-fold')) setOpen(ch, !ch.classList.contains('is-open'), true); }
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); }
+      });
+    });
+    // Jumping to a chapter from the overview opens it
+    $$('a.ov-row').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var ch = document.querySelector(a.getAttribute('href'));
+        if (ch && ch.classList.contains('ch-fold') && !ch.classList.contains('is-open')) setOpen(ch, true, false);
+      });
+    });
+    setup();
+    if (mq.addEventListener) mq.addEventListener('change', setup);
+  })();
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
