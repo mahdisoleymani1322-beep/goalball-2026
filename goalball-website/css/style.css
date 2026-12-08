@@ -232,6 +232,19 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .after-list span { color: #D6DBE8; font-size: 16px; }
 .after-mascot { max-width: 320px; justify-self: center; width: 100%; }
 .projects { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); }
+/* خدمات (D-29) */
+.svc-head .sec-title { max-width: 20ch; }
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+.svc-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--navy-2); border: 1px solid var(--navy-line); transition: translate .35s cubic-bezier(.23, 1, .32, 1), border-color .3s ease-out; }
+.svc-list .num { background: var(--yellow); color: var(--navy); }
+.svc-list b { display: block; font-size: 17px; }
+.svc-list span:not(.num) { font-size: 16px; color: #C9CFDD; line-height: 1.75; }
+.svc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--navy-line); }
+.svc-foot p { color: #D6DBE8; max-width: 46ch; }
+.svc-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.svc-ctas .pill-ghost { color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .svc-list li:hover { border-color: #3A4579; translate: 0 -2px; } }
+@media (max-width: 760px) { .svc-list { grid-template-columns: minmax(0, 1fr); } .svc-ctas, .svc-ctas .pill { width: 100%; } }
 .proj-mascot { max-width: 260px; justify-self: center; width: 100%; }
 .proj-list { display: grid; gap: 12px; margin-top: 22px; }
 .proj-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--navy-2); border: 1px solid var(--navy-line); }
