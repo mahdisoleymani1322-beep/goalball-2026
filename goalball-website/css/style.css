@@ -251,6 +251,12 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .svc-step span { font-size: 15px; color: #AEB6D2; }
 .svc-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .svc-ctas .pill-ghost { color: var(--white); border-color: rgba(247, 250, 252, .45); }
+.svc-ctas .pill-blue { flex-basis: 100%; }
+.svc-ctas .pill-ghost { flex: 1 1 0; padding-inline: 18px; white-space: nowrap; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.final .hero-ctas .pill-ghost { color: var(--white); border-color: rgba(247, 250, 252, .45); }
+@media (hover: hover) and (pointer: fine) { .final .hero-ctas .pill-ghost:hover { border-color: var(--white); background: rgba(247, 250, 252, .08); } }
+@media (max-width: 560px) { .final .hero-ctas .pill { width: 100%; } }
 .svc-note { margin-top: 14px; font-size: 15px; color: #AEB6D2; text-wrap: pretty; }
 .svc-list { border-top: 1px solid var(--navy-line); }
 .svc-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--navy-line); }
