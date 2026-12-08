@@ -191,13 +191,13 @@
   }
 
   /* ---------- ورود هیرو: یک سکانس هماهنگ ---------- */
-  var heroBits = ['.hero-badge', '.hero-title', '.hero-sub', '.hero-meta', '.hero-cta', '.hero-note'].filter(function (s) { return $(s); });
+  var heroBits = ['.hero .hero-badge', '.hero-title', '.hero-sub', '.hero-cta', '.hero-proof'].filter(function (s) { return $(s); });
   gsap.set(heroBits, { y: 18, opacity: 0 });
   gsap.timeline({ defaults: { ease: 'power3.out', duration: .6 }, delay: .1 })
-    .to('.hero-badge', { y: 0, opacity: 1, duration: .45 })
+    .to('.hero .hero-badge', { y: 0, opacity: 1, duration: .45 })
     .to('.hero-title', { y: 0, opacity: 1, duration: .75 }, '-=.2')
-    .to(['.hero-sub', '.hero-meta'], { y: 0, opacity: 1, stagger: .1 }, '-=.4')
-    .to(['.hero-cta', '.hero-note'], { y: 0, opacity: 1, stagger: .08, duration: .5 }, '-=.3');
+    .to('.hero-sub', { y: 0, opacity: 1 }, '-=.4')
+    .to(['.hero-cta', '.hero-proof'], { y: 0, opacity: 1, stagger: .1, duration: .5 }, '-=.3');
 
   /* ---------- نوار پیشرفت خواندن (حرکت کنترل‌شده با اسکرول) ---------- */
   var sp = $('.scroll-progress');
@@ -214,13 +214,31 @@
   });
 
   /* ظاهر شدن آرام متن‌ها و کارت‌ها: محتوا بدون JS هم دیده می‌شود؛ این فقط لایهٔ ورود است */
-  var revealSel = '.sec-title, .sec-sub, .letter-title, .letter p, .ch-head, .bullets li, .have-list li, .why-list li, .time-grid li, .fit-grid > div, .bonus li, .faq-list details, .stat, .proj-list li, .after-list li, .guarantee, .get, .work-cell, .final-copy > *, .svc-step, .svc-ctas, .svc-row, .about-photo, .footer-word';
+  var revealSel = '.course-in > *, .sec-title, .sec-sub, .letter-title, .letter p, .ch-head, .bullets li, .have-list li, .why-list li, .time-grid li, .fit-grid > div, .bonus li, .faq-list details, .stat, .proj-list li, .after-list li, .guarantee, .get, .work-cell, .final-copy > *, .svc-step, .svc-ctas, .svc-row, .about-photo, .footer-word';
   var revealEls = $$(revealSel).filter(function (el) { return !el.closest('.hero'); });
   gsap.set(revealEls, { opacity: 0, y: 18 });
+  /* سرتیترها: کمی محو تا واضح، همراه همان ورود (blur کوچک، فقط روی تیترها) */
+  gsap.set(revealEls.filter(function (el) { return el.matches('.sec-title, .course-title, .final-title'); }), { filter: 'blur(6px)' });
   ScrollTrigger.batch(revealEls, {
     start: 'top 90%', once: true,
-    onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06, overwrite: true }); }
+    onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .8, ease: 'expo.out', stagger: .06, overwrite: true, clearProps: 'filter' }); }
   });
+
+  /* نوار پایین موبایل: بیرون از بخش دوره «سفارش ویدیو»، داخل بخش دوره «ثبت‌نام» */
+  if (mcta && $('#course') && $('#faq')) {
+    var mB = $('.m-cta-note b', mcta), mS = $('.m-cta-note span', mcta), mA = $('a', mcta), mL = $('.m-cta-label', mcta);
+    var setMode = function (course) {
+      mcta.classList.add('swap');
+      setTimeout(function () {
+        mB.textContent = course ? 'شروع ۲۴ آذر' : 'ایده‌ت رو بفرست';
+        mS.textContent = course ? 'ظرفیت محدود' : 'ویدیو برای برندت';
+        mL.textContent = course ? 'ثبت‌نام در دوره' : 'سفارش ویدیو';
+        mA.dataset.target = course ? 'price' : 'services'; mA.setAttribute('href', course ? '#price' : '#services');
+        mcta.classList.remove('swap');
+      }, 160);
+    };
+    ScrollTrigger.create({ trigger: '#course', endTrigger: '#faq', start: 'top 60%', end: 'bottom 40%', onToggle: function (self) { setMode(self.isActive); } });
+  }
 
   /* خدمات: خط بین قدم‌ها وقتی دیده شد کشیده می‌شود */
   var steps = $('.svc-steps');
@@ -228,6 +246,13 @@
     document.documentElement.classList.add('js-motion');
     ScrollTrigger.create({ trigger: steps, start: 'top 80%', once: true, onEnter: function () { steps.classList.add('is-in'); } });
   }
+
+  /* D41: زیر هر مورد «آخر دوره» خط زرد؛ خط بالای «چرا» با اسکرول؛ نوار دوره کمی پارالاکس */
+  document.documentElement.classList.add('js-motion');
+  ScrollTrigger.batch('.have-list li', { start: 'top 85%', once: true, onEnter: function (b) { b.forEach(function (li, i) { setTimeout(function () { li.classList.add('is-in'); }, i * 90); }); } });
+  var whyL = $('.why-list');
+  if (whyL) ScrollTrigger.create({ trigger: whyL, start: 'top 90%', end: 'top 45%', scrub: .4, onUpdate: function (self) { whyL.style.setProperty('--why-p', self.progress.toFixed(3)); } });
+  if ($('.course-band')) gsap.fromTo('.course-in', { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: '.course-band', start: 'top bottom', end: 'bottom top', scrub: .5 } });
 
   /* FAQ: جواب آرام ظاهر می‌شود */
   $$('.faq details').forEach(function (d) {
@@ -391,6 +416,12 @@
         if (lenis) lenis.stop();
         var p = full.play(); if (p && p.catch) p.catch(function () {});
       });
+    });
+    /* خدمات: «نمونه‌ش رو ببین» همان نمونه‌کار را باز می‌کند */
+    $$('.svc-see[data-open]').forEach(function (s) {
+      var target = $('.work-play[data-full$="/' + s.dataset.open + '.mp4"]');
+      if (!target) { s.hidden = true; return; }
+      s.addEventListener('click', function () { target.click(); opener = s; });
     });
     modal.querySelector('.work-close').addEventListener('click', close);
     modal.addEventListener('click', function (ev) { if (ev.target === modal) close(); });
