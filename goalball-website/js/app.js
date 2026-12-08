@@ -37,11 +37,11 @@
     var seen = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      var show = !seen.hero && !seen.price && !seen.contact && !seen.foot && seen.hero !== undefined;
+      var show = !seen.hero && !seen.price && !seen.contact && !seen.services && !seen.foot && seen.hero !== undefined;
       mcta.classList.toggle('show', show);
       var a = $('a', mcta); if (a) a.tabIndex = show ? 0 : -1;
     }, { threshold: 0 });
-    ['hero', 'price', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['hero', 'price', 'contact', 'services'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     var ft = $('.site-footer'); if (ft) { ft.id = ft.id || 'foot'; io.observe(ft); }
   }
 
@@ -214,13 +214,20 @@
   });
 
   /* ظاهر شدن آرام متن‌ها و کارت‌ها: محتوا بدون JS هم دیده می‌شود؛ این فقط لایهٔ ورود است */
-  var revealSel = '.sec-title, .sec-sub, .letter-title, .letter p, .ch-head, .bullets li, .have-list li, .why-list li, .time-grid li, .fit-grid > div, .bonus li, .faq-list details, .stat, .proj-list li, .after-list li, .guarantee, .get, .work-cell, .final-copy > *';
+  var revealSel = '.sec-title, .sec-sub, .letter-title, .letter p, .ch-head, .bullets li, .have-list li, .why-list li, .time-grid li, .fit-grid > div, .bonus li, .faq-list details, .stat, .proj-list li, .after-list li, .guarantee, .get, .work-cell, .final-copy > *, .svc-step, .svc-ctas, .svc-row, .about-photo, .footer-word';
   var revealEls = $$(revealSel).filter(function (el) { return !el.closest('.hero'); });
   gsap.set(revealEls, { opacity: 0, y: 18 });
   ScrollTrigger.batch(revealEls, {
     start: 'top 90%', once: true,
     onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06, overwrite: true }); }
   });
+
+  /* خدمات: خط بین قدم‌ها وقتی دیده شد کشیده می‌شود */
+  var steps = $('.svc-steps');
+  if (steps) {
+    document.documentElement.classList.add('js-motion');
+    ScrollTrigger.create({ trigger: steps, start: 'top 80%', once: true, onEnter: function () { steps.classList.add('is-in'); } });
+  }
 
   /* FAQ: جواب آرام ظاهر می‌شود */
   $$('.faq details').forEach(function (d) {

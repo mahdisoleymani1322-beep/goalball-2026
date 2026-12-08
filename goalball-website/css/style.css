@@ -232,6 +232,38 @@ section.wrap { padding-block: clamp(56px, 8vw, 104px) 0; }
 .after-list span { color: #D6DBE8; font-size: 16px; }
 .after-mascot { max-width: 320px; justify-self: center; width: 100%; }
 .projects { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); }
+/* خدمات (D-29): دو ستون؛ سمت راست حرف و مسیر و دکمه، سمت چپ فهرست ادیتوریال با خط مو */
+.services { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "head list" "how list"; grid-template-rows: auto 1fr; column-gap: clamp(28px, 5vw, 64px); row-gap: 8px; align-items: start; }
+.svc-head { grid-area: head; }
+.svc-how { grid-area: how; }
+.svc-list { grid-area: list; }
+.svc-head .sec-title { max-width: none; font-size: clamp(28px, 3.3vw, 42px); }
+.svc-how-t { margin-top: 22px; font-size: 14px; font-weight: 700; color: var(--yellow); }
+.svc-steps { counter-reset: st; display: grid; gap: 14px; margin-top: 14px; }
+.svc-step { counter-increment: st; position: relative; display: grid; gap: 2px; padding-inline-start: 46px; }
+.svc-step::before { content: counter(st, persian); position: absolute; inset-inline-start: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: var(--navy); font-family: var(--fa-display); font-weight: 900; font-size: 15px; }
+.svc-step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 15px; top: 36px; bottom: -14px; width: 2px; border-radius: 2px; background: linear-gradient(var(--yellow), var(--navy-line)); transform-origin: 50% 0; }
+/* خط مسیر وقتی دیده شد آرام کشیده می‌شود: نشان می‌دهد قدم‌ها پشت هم‌اند */
+.js-motion .svc-step:not(:last-child)::after { scale: 1 0; transition: scale .9s var(--ease-out); }
+.js-motion .svc-steps.is-in .svc-step:not(:last-child)::after { scale: 1 1; }
+.js-motion .svc-steps.is-in .svc-step:nth-child(2)::after { transition-delay: .25s; }
+.svc-step b { font-size: 17px; color: var(--white); }
+.svc-step span { font-size: 15px; color: #AEB6D2; }
+.svc-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.svc-ctas .pill-ghost { color: var(--white); border-color: rgba(247, 250, 252, .45); }
+.svc-note { margin-top: 14px; font-size: 15px; color: #AEB6D2; text-wrap: pretty; }
+.svc-list { border-top: 1px solid var(--navy-line); }
+.svc-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--navy-line); }
+.svc-n { font-family: var(--fa-display); font-weight: 900; font-size: 15px; color: #6E78A0; transition: color .3s ease-out; }
+.svc-row h3 { font-family: var(--fa-display); font-weight: 900; font-size: clamp(19px, 2vw, 23px); line-height: 1.4; color: var(--white); transition: translate .35s var(--ease-out), color .3s ease-out; }
+.svc-row p { margin-top: 2px; font-size: 16px; color: #C9CFDD; line-height: 1.75; }
+@media (hover: hover) and (pointer: fine) {
+  .svc-row:hover .svc-n { color: var(--yellow); }
+  .svc-row:hover h3 { translate: -4px 0; color: var(--yellow); }
+  .svc-ctas .pill-ghost:hover { border-color: var(--white); background: rgba(247, 250, 252, .08); }
+}
+@media (max-width: 960px) { .services { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "list" "how"; row-gap: 22px; } .svc-how-t { margin-top: 4px; } }
+@media (max-width: 560px) { .svc-ctas .pill { width: 100%; } .svc-row { grid-template-columns: 34px minmax(0, 1fr); padding: 16px 0; } }
 .proj-mascot { max-width: 260px; justify-self: center; width: 100%; }
 .proj-list { display: grid; gap: 12px; margin-top: 22px; }
 .proj-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--navy-2); border: 1px solid var(--navy-line); }
